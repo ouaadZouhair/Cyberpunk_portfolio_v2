@@ -1,0 +1,30 @@
+.button {
+  position: fixed;
+  right: calc(clamp(16px, 2vw, 28px) + env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(16px, 2vw, 28px) + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: #fff;
+  background: #25d366;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3), 0 0 20px rgba(37, 211, 102, 0.22);
+  text-decoration: none;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.button svg { width: 30px; height: 30px; }
+.button:hover { background: #20bd5a; box-shadow: 0 4px 22px rgba(0, 0, 0, 0.35), 0 0 24px rgba(37, 211, 102, 0.35); }
+.button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+@media (min-width: 640px) {
+  .button { width: 60px; height: 60px; }
+  .button svg { width: 32px; height: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

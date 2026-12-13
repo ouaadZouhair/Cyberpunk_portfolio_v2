@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FiArrowUpRight, FiFileText } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
 import ScrambleHover from "../shared/ScrambleHover";
 import { getQuoteDefaults, QUOTE_BUDGETS, QUOTE_NEEDS, QUOTE_PROJECT_TYPES } from "./quote-options";
 import styles from "./Quote.module.css";
@@ -24,7 +24,6 @@ export default function Quote({ initialService }: { initialService?: string }) {
     <section className={`page-container page-section ${styles.page}`} aria-labelledby="quote-page-heading">
       <div className={styles.container}>
         <header className={styles.intro}>
-          <p className={styles.eyebrow}><FiFileText aria-hidden="true" />{t("quotePage.eyebrow")}</p>
           <h1 id="quote-page-heading" className={styles.title}>
             {t("quotePage.headingLead")} <span>{t("quotePage.headingAccent")}</span>
           </h1>

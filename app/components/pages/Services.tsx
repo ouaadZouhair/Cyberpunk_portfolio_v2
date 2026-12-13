@@ -56,27 +56,29 @@ export default function Services() {
               <h2 id={`service-${id}-heading`}>{t(`servicesSection.items.${id}.title`)}</h2>
             </div>
             <p className={styles.cardDescription}>{t(`servicesSection.items.${id}.description`)}</p>
-            <div className={styles.pricing}>
-              <p className={styles.priceLabel}>
-                {t(annual ? "servicesSection.hostingStartingAt" : "servicesSection.startingAt")}
-              </p>
-              <p className={styles.price}>
-                {t("servicesSection.price", { amount: priceFormatter.format(price) })}
-                {annual && t("servicesSection.perYear")}
-              </p>
+            <div className={styles.cardFooter}>
+              <div className={styles.cardPricing}>
+                <p className={styles.priceLabel}>
+                  {t(annual ? "servicesSection.hostingStartingAt" : "servicesSection.startingAt")}
+                </p>
+                <p className={styles.price}>
+                  {t("servicesSection.price", { amount: priceFormatter.format(price) })}
+                  {annual && t("servicesSection.perYear")}
+                </p>
+              </div>
+              <button
+                type="button"
+                className={styles.detailsButton}
+                aria-label={t("servicesSection.viewDetailsFor", { service: t(`servicesSection.items.${id}.title`) })}
+                aria-haspopup="dialog"
+                aria-expanded={selectedServiceId === id}
+                aria-controls={dialogId}
+                onClick={() => setSelectedServiceId(id)}
+              >
+                <ScrambleHover>{t("servicesSection.viewDetails")}</ScrambleHover>
+                <FiArrowUpRight aria-hidden="true" />
+              </button>
             </div>
-            <button
-              type="button"
-              className={styles.detailsButton}
-              aria-label={t("servicesSection.viewDetailsFor", { service: t(`servicesSection.items.${id}.title`) })}
-              aria-haspopup="dialog"
-              aria-expanded={selectedServiceId === id}
-              aria-controls={dialogId}
-              onClick={() => setSelectedServiceId(id)}
-            >
-              <ScrambleHover>{t("servicesSection.viewDetails")}</ScrambleHover>
-              <FiArrowUpRight aria-hidden="true" />
-            </button>
           </article>
         ))}
       </div>

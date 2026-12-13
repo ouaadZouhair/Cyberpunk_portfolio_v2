@@ -7,7 +7,19 @@
 
 html {
   scroll-padding-top: var(--navbar-clearance);
+  background-color: var(--color-dark, #0d0d1a);
 }
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+*::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner { background: transparent; }
+*::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--color-primary); }
+*::-webkit-scrollbar-button { display: none; }
 
 .portfolio-main {
   display: flex;
@@ -24,6 +36,12 @@ html {
 }
 
 .page-section { padding-bottom: clamp(32px, 5vw, 64px); }
+
+body :is(button, a:has(> [data-scramble-text])) {
+  font-family: var(--font-tech-local), monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+}
 
 .content{
   width: 100%;

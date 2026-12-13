@@ -9,6 +9,7 @@
     "work": "Projects",
     "contact": "Contact",
     "freeQuote": "Free quote",
+    "whatsapp": "Chat on WhatsApp",
     "available": "Open to projects",
     "availableShort": "Available",
     "systemOnline": "System online",
@@ -213,6 +214,7 @@
     }
   },
   "projectDialog": {
+    "detailsHeading": "Project details",
     "caseStudy": "Case study",
     "objective": "Project objective",
     "features": "Features",

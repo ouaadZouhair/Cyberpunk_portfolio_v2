@@ -11,6 +11,17 @@
 .visual {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   pointer-events: none;
+}
+
+.glyph {
+  position: absolute;
+  text-align: left;
+  white-space: pre;
+}
+
+.character {
+  display: inline-block;
+  letter-spacing: 0;
+  transform-origin: left center;
 }

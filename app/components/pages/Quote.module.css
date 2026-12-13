@@ -5,8 +5,6 @@
 
 .container { width: min(100%, 980px); margin-inline: auto; }
 .intro { margin-bottom: 24px; }
-.eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--color-highlight); font: 600 14px / 1.4 var(--font-tech-local), monospace; letter-spacing: 0.08em; text-transform: uppercase; }
-.eyebrow svg { width: 18px; height: 18px; flex: none; }
 .title { margin: 0; color: #fff; font: 700 clamp(32px, 4.5vw, 50px) / 1.1 var(--font-tech-local), monospace; letter-spacing: -0.045em; overflow-wrap: anywhere; }
 .title span { color: var(--color-primary); text-shadow: 0 0 22px rgba(0, 255, 231, 0.2); }
 .description { margin: 12px 0 0; color: #aeb9c4; font: 15px / 1.6 Arial, Helvetica, sans-serif; }

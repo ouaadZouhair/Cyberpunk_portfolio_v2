@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef } from "react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
-import { FiX } from "react-icons/fi";
+import { FiArrowUpRight, FiCheck, FiInfo, FiX } from "react-icons/fi";
 import type { Project } from "../../types";
 import ScrambleHover from "../shared/ScrambleHover";
 import styles from "./Modal.module.css";
@@ -25,6 +25,7 @@ export default function Modal({ isOpen, onClose, project }: ModalProps) {
 
     const previousOverflow = document.body.style.overflow;
     if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
     document.body.style.overflow = "hidden";
 
     return () => {
@@ -46,32 +47,32 @@ export default function Modal({ isOpen, onClose, project }: ModalProps) {
     >
       {isOpen && (
         <div className={styles.inner}>
-          <button
-            type="button"
-            autoFocus
-            onClick={() => dialogRef.current?.close()}
-            className={styles.closeButton}
-            aria-label={t("projectDialog.close")}
-          >
-            <FiX aria-hidden="true" />
-          </button>
-
-          <div className={styles.imagePanel}>
-            <Image
-              src={project.image}
-              alt={t("projectDialog.preview", { project: project.title })}
-              fill
-              sizes="(min-width: 720px) 658px, calc(100vw - 54px)"
-              loading="eager"
-              className={styles.image}
-            />
+          <div className={styles.dialogHeader}>
+            <span><FiInfo aria-hidden="true" />{t("projectDialog.detailsHeading")}</span>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => dialogRef.current?.close()}
+              className={styles.closeButton}
+              aria-label={t("projectDialog.close")}
+            >
+              <FiX aria-hidden="true" />
+            </button>
           </div>
 
           <div className={styles.content}>
-            <p className={styles.eyebrow}>
-              {t(`workSection.categories.${project.category}`)} — {t("projectDialog.caseStudy")}
-            </p>
             <h2 id={`${dialogId}-title`} className={styles.title}>{project.title}</h2>
+
+            <div className={styles.imagePanel}>
+              <Image
+                src={project.image}
+                alt={t("projectDialog.preview", { project: project.title })}
+                fill
+                sizes="(min-width: 720px) 614px, calc(100vw - 74px)"
+                loading="eager"
+                className={styles.image}
+              />
+            </div>
 
             <section className={styles.objective} aria-labelledby={`${dialogId}-objective`}>
               <h3 id={`${dialogId}-objective`}>{t("projectDialog.objective")}</h3>
@@ -81,7 +82,9 @@ export default function Modal({ isOpen, onClose, project }: ModalProps) {
             <section className={styles.section} aria-labelledby={`${dialogId}-features`}>
               <h3 id={`${dialogId}-features`}>{t("projectDialog.features")}</h3>
               <ul className={styles.features}>
-                {project.features.map((feature) => <li key={feature}>{feature}</li>)}
+                {project.features.map((feature) => (
+                  <li key={feature}><FiCheck aria-hidden="true" /><span>{feature}</span></li>
+                ))}
               </ul>
             </section>
 
@@ -96,6 +99,7 @@ export default function Modal({ isOpen, onClose, project }: ModalProps) {
               <div className={styles.actions}>
                 <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className={styles.action}>
                   <ScrambleHover>{t("projectDialog.viewDemo")}</ScrambleHover>
+                  <FiArrowUpRight aria-hidden="true" />
                 </a>
               </div>
             )}

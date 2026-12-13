@@ -7,6 +7,7 @@ import DynamicDocumentTitle from "./DynamicDocumentTitle";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import { NAV_ITEMS } from "./navigation";
+import WhatsAppButton from "../shared/WhatsAppButton";
 
 const paths = NAV_ITEMS.map((item) => item.href);
 
@@ -49,6 +50,7 @@ export default function PortfolioShell({ children }: { children: React.ReactNode
       <main className="page portfolio-main relative z-10">
         {children}
         {pathname !== "/" && <Footer />}
+        <WhatsAppButton />
       </main>
     </div>
   );

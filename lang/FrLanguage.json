@@ -8,6 +8,7 @@
     "work": "Réalisations",
     "contact": "Contact",
     "freeQuote": "Devis gratuit",
+    "whatsapp": "Discuter sur WhatsApp",
     "available": "Ouvert aux projets",
     "availableShort": "Disponible",
     "systemOnline": "Système en ligne",
@@ -213,6 +214,7 @@
   },
 
   "projectDialog": {
+    "detailsHeading": "Détails du projet",
     "caseStudy": "Étude de cas",
     "objective": "Objectif du projet",
     "features": "Fonctionnalités",
