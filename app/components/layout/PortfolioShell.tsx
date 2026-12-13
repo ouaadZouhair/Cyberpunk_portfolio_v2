@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import CyberpunkBackground from "../effects/CyberpunkBackground";
-import DynamicDocumentTitle from "./DynamicDocumentTitle";
+import { useTranslation } from "react-i18next";
+import { localizedPath } from "../../../lib/locales";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import { NAV_ITEMS } from "./navigation";
@@ -12,8 +13,9 @@ import WhatsAppButton from "../shared/WhatsAppButton";
 const paths = NAV_ITEMS.map((item) => item.href);
 
 export default function PortfolioShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
   const router = useRouter();
+  const { i18n } = useTranslation();
+  const locale = i18n.resolvedLanguage === "en" ? "en" : "fr";
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") return;
@@ -26,7 +28,8 @@ export default function PortfolioShell({ children }: { children: React.ReactNode
     // Warm the router cache even when mobile navigation links are hidden.
     const prefetchRoutes = () => {
       for (const path of paths) {
-        if (path !== window.location.pathname) router.prefetch(path);
+        const href = localizedPath(path, locale);
+        if (href !== window.location.pathname) router.prefetch(href);
       }
     };
 
@@ -37,11 +40,10 @@ export default function PortfolioShell({ children }: { children: React.ReactNode
 
     const timer = globalThis.setTimeout(prefetchRoutes, 1000);
     return () => globalThis.clearTimeout(timer);
-  }, [router]);
+  }, [router, locale]);
 
   return (
     <div className="min-h-svh bg-black/95 text-gray font-cyber relative overflow-x-clip">
-      <DynamicDocumentTitle />
       <CyberpunkBackground />
       <div className="fixed inset-0 opacity-40 z-0 pointer-events-none cyber-grid" />
       <div className="fixed z-0 w-80 h-80 rounded-full blur-[100px] bg-secondary/40 animate-pulse duration-1000 pointer-events-none" style={{ top: "130px", right: "10%" }} />
@@ -49,9 +51,9 @@ export default function PortfolioShell({ children }: { children: React.ReactNode
       <Navbar />
       <main className="page portfolio-main relative z-10">
         {children}
-        {pathname !== "/" && <Footer />}
         <WhatsAppButton />
       </main>
+      <Footer />
     </div>
   );
 }

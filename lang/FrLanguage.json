@@ -7,7 +7,7 @@
     "projects": "Projets",
     "work": "Réalisations",
     "contact": "Contact",
-    "freeQuote": "Devis gratuit",
+    "freeQuote": "Démarrer un projet",
     "whatsapp": "Discuter sur WhatsApp",
     "available": "Ouvert aux projets",
     "availableShort": "Disponible",
@@ -22,36 +22,29 @@
     "next": "Section suivante",
     "sectionNavigation": "Navigation entre sections"
   },
-  "documentTitles": {
-    "home": "Zouhair.od",
-    "services": "Services - Zouhair.od",
-    "about": "À propos - Zouhair.od",
-    "work": "Projets - Zouhair.od",
-    "contact": "Contact - Zouhair.od",
-    "quote": "Devis gratuit - Zouhair.od"
-  },
   "hero": {
     "hello": "Bonjour_Le_Monde",
-    "title": "DÉVELOPPEMENT WEB & SOLUTIONS DIGITALES",
+    "title": "CRÉATION DE SITES WEB & SOLUTIONS DIGITALES AU MAROC",
     "subtitle": {
       "imagine": "Imaginer",
       "build": "Créer",
       "grow": "Évoluer"
     },
     "online": "En ligne",
-    "description": "Je crée des sites web performants, des boutiques en ligne et des solutions digitales sur mesure pour développer votre activité.",
-    "connect": "MES SERVICES",
-    "view_projects": "MES RÉALISATIONS",
+    "description": "Développeur web freelance à Rabat, je crée des sites professionnels, des boutiques en ligne et des applications sur mesure pour les entrepreneurs, commerçants et PME au Maroc.",
+    "connect": "Démarrer un projet",
+    "view_projects": "Voir les réalisations",
     "services": {
       "development": "Développement sur mesure",
       "hosting": "Hébergement",
       "maintenance": "Maintenance"
-    }
+    },
+    "imageAlt": "Exemples de sites web affichés sur un ordinateur portable et des téléphones"
   },
   "servicesSection": {
-    "headingLead": "MES",
-    "headingAccent": "SERVICES_",
-    "description": "Des solutions digitales sur mesure pour développer votre activité, de la création à la maintenance.",
+    "headingLead": "Services de développement",
+    "headingAccent": "digital.",
+    "description": "Comparez les solutions adaptées à votre activité : site vitrine professionnel, boutique en ligne, application web sur mesure, hébergement et maintenance. Depuis Rabat, je vous accompagne du premier échange au suivi technique.",
     "startingAt": "À partir de",
     "hostingStartingAt": "Hébergement à partir de",
     "price": "{{amount}} DH",
@@ -61,7 +54,7 @@
     "detailsHeading": "Détails du service",
     "closeDetails": "Fermer les détails du service",
     "featuresHeading": "En détail",
-    "requestQuote": "Demander un devis",
+    "requestQuote": "Démarrer un projet",
     "items": {
       "website": {
         "title": "Création de sites web",
@@ -103,10 +96,11 @@
           "Maintenance et assistance technique"
         ]
       }
-    }
+    },
+    "exploreService": "Découvrir l'offre complète"
   },
   "about": {
-    "title": "À propos de moi",
+    "title": "Développeur web freelance à Rabat",
     "role": "Développeur web",
     "experience": "2+ ans d’expérience",
     "headings": {
@@ -126,9 +120,10 @@
       "focusLabel": "Activité",
       "focus": "Solutions digitales"
     },
-    "intro": "Je suis Mohammed Zouhair Ouaad, développeur web indépendant basé à Rabat. Passionné par le web et l'entrepreneuriat, j'aide les entreprises à concrétiser leurs idées à travers des solutions digitales adaptées à leur activité.",
+    "intro": "Je suis Mohammed Zouhair Ouaad, développeur web freelance et Full Stack basé à Rabat, au Maroc. J'accompagne les entrepreneurs et PME dans leurs projets de sites internet, de boutiques en ligne et d'applications web, avec un interlocuteur direct à chaque étape.",
     "services": "Je conçois des sites web professionnels, des boutiques en ligne et des applications sur mesure pour vous aider à gagner en visibilité, attirer de nouveaux clients et simplifier votre quotidien.",
-    "philosophy": "Au-delà du développement, je crois aux relations humaines, à la confiance et à la collaboration. Je prends le temps de comprendre votre activité pour vous proposer une solution adaptée à vos objectifs, vos besoins et votre budget."
+    "philosophy": "Au-delà du développement, je crois aux relations humaines, à la confiance et à la collaboration. Je prends le temps de comprendre votre activité pour vous proposer une solution adaptée à vos objectifs, vos besoins et votre budget.",
+    "imageAlt": "Mohammed Zouhair Ouaad, développeur web indépendant à Rabat"
   },
   "whyChooseSection": {
     "title": "Pourquoi me choisir ?",
@@ -195,8 +190,8 @@
   },
   "workSection": {
     "eyebrow": "PORTFOLIO — ZOUHAIR.OD",
-    "title": "Mes réalisations",
-    "description": "Découvrez mes projets web et les solutions digitales que je développe.",
+    "title": "Réalisations de solutions digitales",
+    "description": "Un portfolio de boutiques en ligne, de sites vitrines et d'applications web. Découvrez les interfaces, les fonctionnalités et les technologies utilisées dans chaque projet, y compris des projets de démonstration.",
     "filtersLabel": "Filtrer les projets",
     "discover": "Découvrir le projet",
     "discoverFor": "Découvrir le projet {{project}}",
@@ -317,9 +312,9 @@
 
   "quotePage": {
     "eyebrow": "Devis gratuit",
-    "headingLead": "Parlons de",
-    "headingAccent": "votre projet.",
-    "description": "Obtenez un devis personnalisé, gratuit et sans engagement.",
+    "headingLead": "Devis de création",
+    "headingAccent": "de site web au Maroc.",
+    "description": "Demandez une estimation gratuite et sans engagement pour votre site vitrine, boutique e-commerce ou application web. Indiquez les fonctionnalités, votre budget et les besoins d'hébergement ou de maintenance pour recevoir une proposition adaptée.",
     "emailSubject": "Nouvelle demande de devis — Zouhair.od",
     "projectType": {
       "title": "Quel type de projet souhaitez-vous réaliser ?",
@@ -366,7 +361,7 @@
       "email": "contact@entreprise.ma",
       "message": "Parlez-moi de votre activité et de votre projet…"
     },
-    "submit": "Demander mon devis gratuit"
+    "submit": "Démarrer un projet"
   },
 
     "contact": {
@@ -392,12 +387,12 @@
       "communicationChannels": "Contact direct",
       "developerStatus": "Disponibilité",
       "statusAvailable": "Disponible pour vos projets",
-      "statusLocation": "Maroc / à distance",
+      "statusLocation": "Rabat, Maroc / à distance",
       "statusResponse": "Répond généralement en quelques heures",
       "quote": {
         "title": "Vous avez un projet précis ?",
         "description": "Obtenez une estimation personnalisée selon vos besoins.",
-        "button": "Demander un devis gratuit"
+        "button": "Démarrer un projet"
       },
       "phone": "Téléphone",
       "connectWithMe": "connectez moi",

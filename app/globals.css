@@ -37,6 +37,10 @@ html {
 
 .page-section { padding-bottom: clamp(32px, 5vw, 64px); }
 
+:is(a[href], button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"], [role="link"]) {
+  cursor: pointer;
+}
+
 body :is(button, a:has(> [data-scramble-text])) {
   font-family: var(--font-tech-local), monospace;
   font-weight: 700;

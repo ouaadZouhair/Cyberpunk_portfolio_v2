@@ -1,4 +1,6 @@
 node_modules/
+scripts/
+SEO.md
 .next/
 .next-dev/
 out/

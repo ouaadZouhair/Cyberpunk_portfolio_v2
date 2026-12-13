@@ -30,7 +30,7 @@
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.045em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .header h1 span {
@@ -39,7 +39,7 @@
 }
 
 .description {
-  max-width: 690px;
+  max-width: none;
   margin: 18px 0 0;
   color: rgba(224, 224, 224, 0.72);
   font-family: var(--font-tech-local), monospace;

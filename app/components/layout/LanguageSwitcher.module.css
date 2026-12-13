@@ -26,12 +26,12 @@
   transition: color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
-.language[aria-pressed="false"]:hover {
+.language:not([aria-current]):hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.08);
 }
 
-.language[aria-pressed="true"] {
+.language[aria-current="true"] {
   border-color: #fff;
   color: #051017;
   background: #fff;

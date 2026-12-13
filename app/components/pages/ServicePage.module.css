@@ -1,0 +1,50 @@
+.page { padding-top: clamp(24px, 5vw, 64px); font-family: Arial, Helvetica, sans-serif; color: #edf1f8; }
+.backButton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; max-width: 100%; margin-bottom: 24px; padding: 10px 16px; border: 2px solid #fff; border-radius: 4px; color: #fff; background: transparent; font: 700 14px / 1.4 var(--font-tech-local), monospace; text-align: center; text-decoration: none; transition: background 0.2s; }
+.backButton svg { width: 18px; height: 18px; flex: none; }
+.backButton:hover { background: rgba(255, 255, 255, .1); }
+.page .backButton:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.header { padding-bottom: 32px; border-bottom: 1px solid rgba(0, 255, 231, .3); }
+.header h1 { max-width: 900px; margin: 14px 0 20px; font: 700 clamp(30px, 4.5vw, 52px) / 1.15 var(--font-tech-local), monospace; overflow-wrap: anywhere; }
+.page > p, .header > p, .section > p, .panel > p, .steps p, .faq p { max-width: 850px; color: #c2cbd5; line-height: 1.8; }
+.header > p { max-width: none; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 32px; }
+.panel { min-width: 0; padding: clamp(20px, 3vw, 32px); border: 1px solid rgba(0, 255, 231, .5); background: rgba(5, 5, 16, .94); box-shadow: 6px 6px 0 rgba(255, 0, 255, .1); }
+.page h2 { margin: 0 0 20px; color: var(--color-primary); font: 700 clamp(22px, 2.8vw, 30px) / 1.3 var(--font-tech-local), monospace; }
+.panel h3, .steps h3 { font: 700 18px / 1.5 var(--font-tech-local), monospace; color: #fff; }
+.panel ul { display: grid; gap: 18px; padding: 0; list-style: none; color: #c2cbd5; }
+.panel ul > li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.7; }
+.panel ul > li svg { flex: none; margin-top: 5px; color: var(--color-primary); }
+.section { margin-top: 48px; }
+.audience, .process { width: 100%; }
+.audience > p { max-width: none; }
+.pricing { margin-top: 36px; border-color: var(--color-highlight); }
+.pricing h2 { color: var(--color-highlight); }
+.pricingRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 24px; }
+.price { margin: 0; color: #c2cbd5; line-height: 1.8; }
+.price strong { display: block; color: #fff; font: 700 clamp(26px, 4vw, 38px) / 1.6 var(--font-tech-local), monospace; }
+.pricing > .pricingDescription { width: 100%; max-width: none; }
+.pricing > .quoteDescription { width: 100%; max-width: none; }
+.quoteActions { display: flex; justify-content: center; }
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; max-width: 100%; margin-top: 20px; padding: 12px 18px; border: 1px solid var(--color-highlight); color: #051017; background: var(--color-highlight); text-align: center; }
+.pricingRow > .cta { margin-top: 0; flex-shrink: 0; }
+.cta:hover { background: color-mix(in srgb, var(--color-highlight) 80%, white); box-shadow: 0 0 18px rgba(255, 234, 0, .2); }
+.steps { display: grid; gap: 24px; padding-left: 24px; }
+.steps li { padding-left: 8px; }
+.steps li::marker { color: var(--color-highlight); font-family: var(--font-tech-local), monospace; }
+.projectExample { margin: 0; }
+.projectActions { display: flex; justify-content: center; margin-top: 28px; }
+.projectsButton { margin-top: 0; border-color: var(--color-primary); background: var(--color-primary); }
+.projectsButton:hover { background: color-mix(in srgb, var(--color-primary) 80%, white); box-shadow: 0 0 18px rgba(0, 255, 231, .2); }
+.page .projectsButton:focus-visible { outline-color: var(--color-primary); }
+.textLink { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
+.textLink:hover { color: #fff; }
+.faq { width: 100%; color: #fff; }
+.faq + .faq { margin-top: 16px; }
+.faq summary { cursor: pointer; color: #fff; font: 700 18px / 1.6 var(--font-tech-local), monospace; }
+.faq p { max-width: none; margin-top: 16px; color: #fff; }
+.related { display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 0; list-style: none; }
+.related a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.related a:hover { color: var(--color-primary); }
+.page a:focus-visible, .faq summary:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 5px; }
+@media (min-width: 900px) { .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; } }
+@media (prefers-reduced-motion: reduce) { .backButton { transition: none; } }

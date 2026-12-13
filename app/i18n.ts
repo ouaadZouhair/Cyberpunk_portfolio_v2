@@ -1,23 +1,18 @@
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
+import { createInstance } from "i18next";
+import { dictionaries } from "../lib/translations";
+import type { Locale } from "../lib/locales";
 
-import EnLanguage from '../lang/EnLanguage.json';
-import FrLanguage from '../lang/FrLanguage.json';
-
-
-const resources = {
-  en: { translation: EnLanguage },
-  fr: { translation: FrLanguage },
-};
-
-if (!i18n.isInitialized) {
-  void i18n.use(initReactI18next).init({
-    resources,
-    lng: 'fr',
-    fallbackLng: 'fr',
+export function createI18n(locale: Locale) {
+  // Each rendered document owns its instance: concurrent French and English
+  // requests must never change one another's language.
+  const instance = createInstance();
+  void instance.init({
+    resources: { fr: { translation: dictionaries.fr }, en: { translation: dictionaries.en } },
+    lng: locale,
+    fallbackLng: "fr",
     initImmediate: false,
     interpolation: { escapeValue: false },
+    react: { useSuspense: false },
   });
+  return instance;
 }
-
-export default i18n;

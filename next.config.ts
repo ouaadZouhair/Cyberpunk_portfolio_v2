@@ -4,6 +4,8 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
 const nextConfig = (phase: string): NextConfig => {
   const isDevelopment = phase === PHASE_DEVELOPMENT_SERVER;
+  const preventIndexing = process.env.SITE_INDEXABLE === "false" ||
+    Boolean(process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production");
 
   return {
     // Keep development output separate so `next build` and restarts cannot
@@ -14,7 +16,13 @@ const nextConfig = (phase: string): NextConfig => {
     // workspace contains another package-lock.json.
     outputFileTracingRoot: process.cwd(),
     turbopack: { root: process.cwd() },
-    experimental: { cpus: 1 },
+    experimental: { cpus: 1, globalNotFound: true },
+    async headers() {
+      return preventIndexing ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : [];
+    },
+    async redirects() {
+      return [{ source: "/:path*", has: [{ type: "host", value: "zouhairod.com" }], destination: "https://www.zouhairod.com/:path*", permanent: true }];
+    },
   };
 };
 

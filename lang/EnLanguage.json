@@ -8,7 +8,7 @@
     "projects": "Projects",
     "work": "Projects",
     "contact": "Contact",
-    "freeQuote": "Free quote",
+    "freeQuote": "Start a project",
     "whatsapp": "Chat on WhatsApp",
     "available": "Open to projects",
     "availableShort": "Available",
@@ -23,36 +23,29 @@
     "next": "Next section",
     "sectionNavigation": "Section navigation"
   },
-  "documentTitles": {
-    "home": "Zouhair.od",
-    "services": "Services - Zouhair.od",
-    "about": "About Me - Zouhair.od",
-    "work": "Projects - Zouhair.od",
-    "contact": "Contact - Zouhair.od",
-    "quote": "Free Quote - Zouhair.od"
-  },
   "hero": {
     "hello": "Hello_World",
-    "title": "WEB DEVELOPMENT & DIGITAL SOLUTIONS",
+    "title": "WEBSITE DEVELOPMENT & DIGITAL SOLUTIONS IN MOROCCO",
     "subtitle": {
       "imagine": "Imagine",
       "build": "Build",
       "grow": "Grow"
     },
     "online": "Online",
-    "description": "I create high-performance websites, online stores, and tailored digital solutions to grow your business.",
-    "connect": "Explore Services",
-    "view_projects": "View Projects",
+    "description": "I am a freelance web developer in Rabat, building professional websites, online stores and custom web applications for entrepreneurs, retailers and small businesses in Morocco.",
+    "connect": "Start a project",
+    "view_projects": "View projects",
     "services": {
       "development": "Custom development",
       "hosting": "Hosting",
       "maintenance": "Maintenance"
-    }
+    },
+    "imageAlt": "Website examples displayed on a laptop and mobile phones"
   },
   "servicesSection": {
-    "headingLead": "MY",
-    "headingAccent": "SERVICES_",
-    "description": "Tailored digital solutions to grow your business, from development to ongoing support.",
+    "headingLead": "Digital development",
+    "headingAccent": "services.",
+    "description": "Compare solutions for your business: professional websites, e-commerce stores, custom web applications, hosting and maintenance. Based in Rabat, I support your project from the first discussion to technical follow-up.",
     "startingAt": "Starting at",
     "hostingStartingAt": "Hosting starting at",
     "price": "{{amount}} DH",
@@ -62,7 +55,7 @@
     "detailsHeading": "Service details",
     "closeDetails": "Close service details",
     "featuresHeading": "In detail",
-    "requestQuote": "Request a quote",
+    "requestQuote": "Start a project",
     "items": {
       "website": {
         "title": "Website creation",
@@ -104,10 +97,11 @@
           "Maintenance and technical assistance"
         ]
       }
-    }
+    },
+    "exploreService": "Explore the full service"
   },
   "about": {
-    "title": "About me",
+    "title": "Freelance web developer in Rabat",
     "role": "Web developer",
     "experience": "2+ years of experience",
     "headings": {
@@ -127,9 +121,10 @@
       "focusLabel": "Focus",
       "focus": "Digital solutions"
     },
-    "intro": "I'm Mohammed Zouhair Ouaad, an independent web developer based in Rabat, Morocco. Passionate about web development and entrepreneurship, I help businesses bring their ideas to life through digital solutions tailored to their needs.",
+    "intro": "I'm Mohammed Zouhair Ouaad, a freelance full stack web developer based in Rabat, Morocco. I work with entrepreneurs and small businesses on professional websites, online stores and web applications, providing direct communication at every stage.",
     "services": "I design and develop professional websites, online stores, and custom web applications to help you increase your visibility, attract new customers, and simplify your daily business operations.",
-    "philosophy": "Beyond development, I believe in human connections, trust, and collaboration. I take the time to understand your business and deliver solutions that align with your goals, needs, and budget."
+    "philosophy": "Beyond development, I believe in human connections, trust, and collaboration. I take the time to understand your business and deliver solutions that align with your goals, needs, and budget.",
+    "imageAlt": "Mohammed Zouhair Ouaad, an independent web developer in Rabat"
   },
   "whyChooseSection": {
     "title": "Why choose me?",
@@ -196,8 +191,8 @@
   },
   "workSection": {
     "eyebrow": "PORTFOLIO — ZOUHAIR.OD",
-    "title": "My projects",
-    "description": "Discover the web projects and digital solutions I build.",
+    "title": "Digital solutions portfolio",
+    "description": "Explore online stores, business websites and web applications. See the interfaces, features and technologies used in each project, including demonstration projects.",
     "filtersLabel": "Filter projects",
     "discover": "Discover the project",
     "discoverFor": "Discover the project {{project}}",
@@ -318,9 +313,9 @@
 
   "quotePage": {
     "eyebrow": "Free quote",
-    "headingLead": "Let's Talk About",
-    "headingAccent": "Your Project.",
-    "description": "Get a personalized quote, free of charge and with no obligation.",
+    "headingLead": "Website development",
+    "headingAccent": "quote in Morocco.",
+    "description": "Request a free, no-obligation estimate for your business website, e-commerce store or web application. Share your features, budget and hosting or maintenance needs to receive a proposal suited to your project.",
     "emailSubject": "New quote request — Zouhair.od",
     "projectType": {
       "title": "What type of project would you like to create?",
@@ -367,7 +362,7 @@
       "email": "contact@company.com",
       "message": "Tell me about your business and your project…"
     },
-    "submit": "Request my free quote"
+    "submit": "Start a project"
   },
 
   "contact":{
@@ -393,12 +388,12 @@
     "communicationChannels": "Get in Touch",
     "developerStatus": "Availability",
     "statusAvailable": "Available for Projects",
-    "statusLocation": "Morocco / Remote",
+    "statusLocation": "Rabat, Morocco / remote",
     "statusResponse": "Usually replies within a few hours",
     "quote": {
       "title": "Have a specific project in mind?",
       "description": "Get a personalized estimate based on your needs.",
-      "button": "Request a free quote"
+      "button": "Start a project"
     },
     "phone": "Phone",
     "connectWithMe": "connect me",

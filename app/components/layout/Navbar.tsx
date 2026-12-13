@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "../shared/LocalizedLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
@@ -9,12 +9,14 @@ import { FiMenu, FiX } from "react-icons/fi";
 import LanguageSwitcher from "./LanguageSwitcher";
 import LinkStatus from "../shared/LinkStatus";
 import ScrambleHover from "../shared/ScrambleHover";
+import { localizedPath } from "../../../lib/locales";
 import { NAV_ITEMS } from "./navigation";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.resolvedLanguage === "en" ? "en" : "fr";
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
@@ -78,8 +80,8 @@ export default function Navbar() {
               key={item.labelKey}
               href={item.href}
               prefetch={true}
-              aria-current={pathname === item.href ? "page" : undefined}
-              data-active={pathname === item.href}
+              aria-current={pathname === localizedPath(item.href, locale) ? "page" : undefined}
+              data-active={pathname === localizedPath(item.href, locale)}
               className={styles.navLink}
             >
               <span className={styles.linkNumber} aria-hidden="true">{item.number}</span>
@@ -116,7 +118,7 @@ export default function Navbar() {
           </div>
           <nav aria-label={t("navigation.mobile")} className="grid gap-1">
             {NAV_ITEMS.map((item, index) => {
-              const active = pathname === item.href;
+              const active = pathname === localizedPath(item.href, locale);
               return (
                 <Link
                   key={item.labelKey}

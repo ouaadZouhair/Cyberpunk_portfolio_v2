@@ -1,6 +1,6 @@
 "use client";
 import { type MouseEventHandler, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "./LocalizedLink";
 import ScrambleHover from "./ScrambleHover";
 import LinkStatus from "./LinkStatus";
 

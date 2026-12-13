@@ -45,7 +45,7 @@ const Card = ({ project, index }: { project: Project; index: number }) => {
         <div className={styles.preview} style={{ aspectRatio: project.previewAspectRatio }}>
           <Image
             src={project.image}
-            alt={project.title}
+            alt={`${project.title} — ${project.summary}`}
             fill
             sizes="(min-width: 1280px) 588px, (min-width: 640px) 46vw, 94vw"
             priority={index < 2}

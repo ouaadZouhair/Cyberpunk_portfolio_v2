@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
-import Link from "next/link";
+import Link from "../shared/LocalizedLink";
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin, FaPhone } from "react-icons/fa";
 import { FiArrowRight, FiArrowUpRight, FiCalendar, FiCheck, FiChevronDown, FiClock, FiCopy, FiFileText, FiMapPin, FiMessageSquare, FiSend } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
@@ -47,7 +47,7 @@ export default function Contact() {
   const mainChannels = [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ouaadzouhair", icon: <FaLinkedin aria-hidden="true" /> },
     { label: "GitHub", href: "https://github.com/ouaadzouhair", icon: <FaGithub aria-hidden="true" /> },
-    { label: "Instagram", href: "https://www.instagram.com/zouhair_od.ma/", icon: <FaInstagram aria-hidden="true" /> },
+    { label: "Instagram", href: "https://www.instagram.com/zouhaiir.od/", icon: <FaInstagram aria-hidden="true" /> },
   ];
 
   return (
