@@ -1,4 +1,4 @@
-import { PAGE_PATHS, type Locale, type PageId } from "./locales";
+import { LOCALES, LOCALE_INFO, PAGE_PATHS, type Locale, type PageId } from "./locales";
 import { absoluteUrl, SEO_COPY, SITE } from "./seo";
 
 export function businessStructuredData(locale: Locale) {
@@ -7,10 +7,10 @@ export function businessStructuredData(locale: Locale) {
     "@graph": [
       {
         "@type": "Person", "@id": `${SITE.url}/#developer`, name: SITE.developer,
-        url: absoluteUrl(PAGE_PATHS.about[locale]), jobTitle: locale === "fr" ? "Développeur web freelance" : "Freelance web developer",
+        url: absoluteUrl(PAGE_PATHS.about[locale]), jobTitle: { fr: "Développeur web freelance", en: "Freelance web developer", ar: "مطوّر ويب مستقل" }[locale],
         image: absoluteUrl("/zouhair_picture.webp"), sameAs: SITE.profiles,
         homeLocation: { "@type": "Place", name: "Rabat, Morocco" },
-        knowsLanguage: ["fr", "en"], worksFor: { "@id": `${SITE.url}/#business` },
+        knowsLanguage: [...LOCALES], worksFor: { "@id": `${SITE.url}/#business` },
       },
       {
         "@type": "ProfessionalService", "@id": `${SITE.url}/#business`, name: SITE.name,
@@ -19,11 +19,11 @@ export function businessStructuredData(locale: Locale) {
         logo: absoluteUrl("/webElements/minimal_logo.png"), email: SITE.email, telephone: SITE.phone,
         address: { "@type": "PostalAddress", addressLocality: SITE.city, addressCountry: SITE.country },
         areaServed: { "@type": "Country", name: "Morocco" }, sameAs: SITE.profiles,
-        contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: SITE.phone, email: SITE.email, availableLanguage: ["French", "English"] },
+        contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: SITE.phone, email: SITE.email, availableLanguage: ["French", "English", "Arabic"] },
       },
       {
         "@type": "WebSite", "@id": `${SITE.url}/#website`, name: SITE.name, url: SITE.url,
-        inLanguage: ["fr-MA", "en"], publisher: { "@id": `${SITE.url}/#business` },
+        inLanguage: LOCALES.map((language) => LOCALE_INFO[language].lang), publisher: { "@id": `${SITE.url}/#business` },
       },
     ],
   };
@@ -35,7 +35,7 @@ export function pageStructuredData(page: PageId, locale: Locale) {
     "@context": "https://schema.org",
     "@type": page === "about" ? "AboutPage" : page === "contact" ? "ContactPage" : page === "projects" ? "CollectionPage" : "WebPage",
     "@id": `${url}#webpage`, url, name: SEO_COPY[locale][page].title,
-    description: SEO_COPY[locale][page].description, inLanguage: locale === "fr" ? "fr-MA" : "en",
+    description: SEO_COPY[locale][page].description, inLanguage: LOCALE_INFO[locale].lang,
     isPartOf: { "@id": `${SITE.url}/#website` }, about: { "@id": `${SITE.url}/#business` },
   };
 }

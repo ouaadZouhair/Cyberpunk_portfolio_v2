@@ -20,7 +20,8 @@
     "switchLanguage": "Passer la langue en {{language}}",
     "previous": "Section précédente",
     "next": "Section suivante",
-    "sectionNavigation": "Navigation entre sections"
+    "sectionNavigation": "Navigation entre sections",
+    "footer": "Services et devis"
   },
   "hero": {
     "hello": "Bonjour_Le_Monde",
@@ -40,6 +41,11 @@
       "maintenance": "Maintenance"
     },
     "imageAlt": "Exemples de sites web affichés sur un ordinateur portable et des téléphones"
+  },
+  "homeServices": {
+    "title": "Des solutions digitales pour votre entreprise au Maroc",
+    "description": "Développeur web indépendant à Rabat, j'accompagne les entrepreneurs, commerçants et PME au Maroc. Choisissez une présentation professionnelle de votre activité, une boutique en ligne ou un outil de gestion adapté à votre organisation.",
+    "quoteDescription": "Vous cherchez une alternative à une agence web au Maroc ? Travaillez directement avec le développeur qui conçoit votre site, du cadrage initial au suivi technique."
   },
   "servicesSection": {
     "headingLead": "Services de développement",
@@ -394,6 +400,10 @@
         "description": "Obtenez une estimation personnalisée selon vos besoins.",
         "button": "Démarrer un projet"
       },
+      "copy": "Copier",
+      "copied": "Copié",
+      "copyEmail": "Copier l'adresse email",
+      "copyPhone": "Copier le numéro de téléphone",
       "phone": "Téléphone",
       "connectWithMe": "connectez moi",
       "currentStatus": "état actuel",
@@ -408,6 +418,7 @@
       }
     },
 
+  "notFound": { "message": "Cette page est introuvable.", "home": "Retour à l'accueil" },
   "footer": "Créé par Med Zouhair Ouaad. Tous droits réservés."
 
 }

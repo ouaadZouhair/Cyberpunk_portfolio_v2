@@ -28,8 +28,8 @@
 .cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; max-width: 100%; margin-top: 20px; padding: 12px 18px; border: 1px solid var(--color-highlight); color: #051017; background: var(--color-highlight); text-align: center; }
 .pricingRow > .cta { margin-top: 0; flex-shrink: 0; }
 .cta:hover { background: color-mix(in srgb, var(--color-highlight) 80%, white); box-shadow: 0 0 18px rgba(255, 234, 0, .2); }
-.steps { display: grid; gap: 24px; padding-left: 24px; }
-.steps li { padding-left: 8px; }
+.steps { display: grid; gap: 24px; padding-inline-start: 24px; }
+.steps li { padding-inline-start: 8px; }
 .steps li::marker { color: var(--color-highlight); font-family: var(--font-tech-local), monospace; }
 .projectExample { margin: 0; }
 .projectActions { display: flex; justify-content: center; margin-top: 28px; }

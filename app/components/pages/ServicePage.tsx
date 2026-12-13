@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowLeft, FiArrowUpRight, FiCheck } from "react-icons/fi";
-import { PAGE_PATHS, type Locale } from "../../../lib/locales";
+import { LOCALE_INFO, PAGE_PATHS, type Locale } from "../../../lib/locales";
 import { SERVICE_CATALOG, type ServiceId } from "../../../lib/service-catalog";
 import { SERVICE_CONTENT } from "../../../lib/service-content";
 import { getDictionary } from "../../../lib/translations";
@@ -20,6 +20,7 @@ const PROJECT_PREVIEWS: Record<number, { image: string; aspectRatio?: string }> 
 const labels = {
   fr: { home: "Accueil", services: "Services", benefits: "Ce que votre entreprise y gagne", features: "Fonctionnalités et périmètre", audience: "À qui s'adresse ce service ?", pricing: "Tarif et devis", starting: "À partir de", year: "/an", process: "Les étapes de votre projet", projects: "Exemples de projets", viewProjects: "Voir les réalisations web", faq: "Questions fréquentes", related: "Les services complémentaires", quote: "Démarrer un projet", contact: "Discutons de votre besoin", back: "Retour aux services" },
   en: { home: "Home", services: "Services", benefits: "Benefits for your business", features: "Features and scope", audience: "Who is this service for?", pricing: "Pricing and quotation", starting: "Starting at", year: "/year", process: "Your project, step by step", projects: "Project examples", viewProjects: "Explore my web development portfolio", faq: "Frequently asked questions", related: "Related services", quote: "Start a project", contact: "Let's discuss your requirements", back: "Back to services" },
+  ar: { home: "الرئيسية", services: "الخدمات", benefits: "فوائد لنشاطك", features: "الوظائف ونطاق الخدمة", audience: "لمن تناسب هذه الخدمة؟", pricing: "الأسعار وعرض السعر", starting: "ابتداءً من", year: "/سنة", process: "مراحل مشروعك", projects: "نماذج مشاريع", viewProjects: "اكتشف معرض أعمالي", faq: "الأسئلة الشائعة", related: "خدمات مكملة", quote: "ابدأ مشروعك", contact: "لنتحدث عن احتياجاتك", back: "العودة إلى الخدمات" },
 };
 
 export default function ServicePage({ serviceId, locale }: { serviceId: ServiceId; locale: Locale }) {
@@ -38,7 +39,7 @@ export default function ServicePage({ serviceId, locale }: { serviceId: ServiceI
             serviceType: copy.heading, description: copy.intro, url,
             provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "Country", name: "Morocco" },
             offers: { "@type": "Offer", url: absoluteUrl(quoteUrl), description: copy.pricing,
-              priceSpecification: { "@type": "PriceSpecification", minPrice: service.price, priceCurrency: "MAD", ...(service.annual ? { unitText: locale === "fr" ? "an" : "year" } : {}) } },
+              priceSpecification: { "@type": "PriceSpecification", minPrice: service.price, priceCurrency: "MAD", ...(service.annual ? { unitText: text.year.slice(1) } : {}) } },
           },
           {
             "@type": "BreadcrumbList", itemListElement: [
@@ -50,12 +51,12 @@ export default function ServicePage({ serviceId, locale }: { serviceId: ServiceI
         ],
       }} />
       <Link href={PAGE_PATHS.services[locale]} className={styles.backButton}>
-        <FiArrowLeft aria-hidden="true" /><ScrambleHover>{text.back}</ScrambleHover>
+        <FiArrowLeft data-directional aria-hidden="true" /><ScrambleHover>{text.back}</ScrambleHover>
       </Link>
       <header className={styles.header}>
         <h1>{copy.heading}</h1>
         <p>{copy.intro}</p>
-        <Link href={quoteUrl} className={styles.cta}><ScrambleHover>{text.quote}</ScrambleHover><FiArrowUpRight aria-hidden="true" /></Link>
+        <Link href={quoteUrl} className={styles.cta}><ScrambleHover>{text.quote}</ScrambleHover><FiArrowUpRight data-directional aria-hidden="true" /></Link>
       </header>
 
       <div className={styles.columns}>
@@ -80,8 +81,8 @@ export default function ServicePage({ serviceId, locale }: { serviceId: ServiceI
         <h2 id="service-pricing">{text.pricing}</h2>
         <p className={styles.pricingDescription}>{copy.pricing}</p>
         <div className={styles.pricingRow}>
-          <p className={styles.price}>{text.starting} <strong>{new Intl.NumberFormat(locale === "fr" ? "fr-MA" : "en-US").format(service.price)} {locale === "fr" ? "DH" : "MAD"}{service.annual ? text.year : ""}</strong></p>
-          <Link href={quoteUrl} className={styles.cta}><ScrambleHover>{text.quote}</ScrambleHover><FiArrowUpRight aria-hidden="true" /></Link>
+          <p className={styles.price}>{text.starting} <strong>{new Intl.NumberFormat(LOCALE_INFO[locale].numberLocale).format(service.price)} {locale === "ar" ? "درهم" : locale === "fr" ? "DH" : "MAD"}{service.annual ? text.year : ""}</strong></p>
+          <Link href={quoteUrl} className={styles.cta}><ScrambleHover>{text.quote}</ScrambleHover><FiArrowUpRight data-directional aria-hidden="true" /></Link>
         </div>
       </section>
       <section className={styles.section} aria-labelledby="service-projects">
@@ -103,7 +104,7 @@ export default function ServicePage({ serviceId, locale }: { serviceId: ServiceI
         })}</div>
         <div className={styles.projectActions}>
           <Link className={`${styles.cta} ${styles.projectsButton}`} href={PAGE_PATHS.projects[locale]}>
-            <ScrambleHover>{text.viewProjects}</ScrambleHover><FiArrowUpRight aria-hidden="true" />
+            <ScrambleHover>{text.viewProjects}</ScrambleHover><FiArrowUpRight data-directional aria-hidden="true" />
           </Link>
         </div>
       </section>
@@ -113,8 +114,8 @@ export default function ServicePage({ serviceId, locale }: { serviceId: ServiceI
       </section>
       <section className={styles.section} aria-labelledby="service-related">
         <h2 id="service-related">{text.related}</h2>
-        <ul className={styles.related}>{SERVICE_CATALOG.filter(({ id }) => id !== serviceId).map(({ id }) => <li key={id}><Link href={PAGE_PATHS[id][locale]}>{dictionary.servicesSection.items[id].title} <FiArrowUpRight aria-hidden="true" /></Link></li>)}</ul>
-        <Link className={styles.textLink} href={PAGE_PATHS.contact[locale]}>{text.contact} <FiArrowUpRight aria-hidden="true" /></Link>
+        <ul className={styles.related}>{SERVICE_CATALOG.filter(({ id }) => id !== serviceId).map(({ id }) => <li key={id}><Link href={PAGE_PATHS[id][locale]}>{dictionary.servicesSection.items[id].title} <FiArrowUpRight data-directional aria-hidden="true" /></Link></li>)}</ul>
+        <Link className={styles.textLink} href={PAGE_PATHS.contact[locale]}>{text.contact} <FiArrowUpRight data-directional aria-hidden="true" /></Link>
       </section>
     </article>
   );

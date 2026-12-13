@@ -109,11 +109,11 @@ export default function Quote({ initialService }: { initialService?: string }) {
               </div>
               <div className={styles.field}>
                 <label htmlFor="quote-email">{t("quotePage.contact.email")}</label>
-                <input id="quote-email" name="email" type="email" autoComplete="email" placeholder={t("quotePage.placeholder.email")} required />
+                <input id="quote-email" name="email" type="email" dir="ltr" autoComplete="email" placeholder={t("quotePage.placeholder.email")} required />
               </div>
               <div className={`${styles.field} ${styles.fullWidth}`}>
                 <label htmlFor="quote-phone">{t("quotePage.contact.phone")}</label>
-                <input id="quote-phone" name="phone" type="tel" autoComplete="tel" placeholder="+212…" />
+                <input id="quote-phone" name="phone" type="tel" dir="ltr" autoComplete="tel" placeholder="+212…" />
               </div>
               <div className={`${styles.field} ${styles.fullWidth}`}>
                 <label htmlFor="quote-message">{t("quotePage.contact.message")}</label>
@@ -123,7 +123,7 @@ export default function Quote({ initialService }: { initialService?: string }) {
           </fieldset>
 
           <button type="submit" className={styles.submitButton}>
-            <ScrambleHover>{t("quotePage.submit")}</ScrambleHover> <FiArrowUpRight aria-hidden="true" />
+            <ScrambleHover>{t("quotePage.submit")}</ScrambleHover> <FiArrowUpRight data-directional aria-hidden="true" />
           </button>
         </form>
       </div>

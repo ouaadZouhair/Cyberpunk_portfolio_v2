@@ -9,14 +9,14 @@ import { FiMenu, FiX } from "react-icons/fi";
 import LanguageSwitcher from "./LanguageSwitcher";
 import LinkStatus from "../shared/LinkStatus";
 import ScrambleHover from "../shared/ScrambleHover";
-import { localizedPath } from "../../../lib/locales";
+import { getLocale, localizedPath } from "../../../lib/locales";
 import { NAV_ITEMS } from "./navigation";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
   const pathname = usePathname();
   const { t, i18n } = useTranslation();
-  const locale = i18n.resolvedLanguage === "en" ? "en" : "fr";
+  const locale = getLocale(i18n.resolvedLanguage);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);

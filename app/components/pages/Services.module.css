@@ -13,7 +13,7 @@
 .header::after {
   position: absolute;
   bottom: -1px;
-  left: 0;
+  inset-inline-start: 0;
   width: min(180px, 35%);
   height: 2px;
   background: var(--color-primary);

@@ -41,8 +41,8 @@
 .field select:focus,
 .field textarea:focus { border-color: var(--color-primary); box-shadow: 0 0 0 2px rgba(0, 255, 231, 0.12); }
 .selectWrap { position: relative; }
-.selectWrap select { appearance: none; padding-right: 38px; cursor: pointer; }
-.selectWrap svg { position: absolute; top: 50%; right: 13px; transform: translateY(-50%); pointer-events: none; color: var(--color-primary); font-size: 16px; }
+.selectWrap select { appearance: none; padding-inline-end: 38px; cursor: pointer; }
+.selectWrap svg { position: absolute; top: 50%; inset-inline-end: 13px; transform: translateY(-50%); pointer-events: none; color: var(--color-primary); font-size: 16px; }
 
 .primaryButton,
 .quoteButton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 9px 16px; border-radius: 1px; cursor: pointer; font: 700 13px var(--font-tech-local), monospace; letter-spacing: 0.025em; text-transform: uppercase; transition: background 0.2s, border-color 0.2s, box-shadow 0.2s; }
@@ -68,7 +68,7 @@
 .extraChannels a:hover { color: var(--color-primary); }
 .extraChannels > span > svg { flex: none; color: var(--color-primary); }
 .channelValue { min-width: 0; overflow-wrap: anywhere; }
-.copyButton { display: inline-flex; flex: none; align-items: center; gap: 4px; margin-left: auto; padding: 5px 7px; border: 1px solid rgba(255, 234, 0, 0.42); border-radius: 4px; color: var(--color-highlight); background: rgba(255, 234, 0, 0.06); box-shadow: 0 0 0 rgba(255, 234, 0, 0); font: 600 9px var(--font-tech-local), monospace; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; opacity: 0; transition: opacity 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s; }
+.copyButton { display: inline-flex; flex: none; align-items: center; gap: 4px; margin-inline-start: auto; padding: 5px 7px; border: 1px solid rgba(255, 234, 0, 0.42); border-radius: 4px; color: var(--color-highlight); background: rgba(255, 234, 0, 0.06); box-shadow: 0 0 0 rgba(255, 234, 0, 0); font: 600 9px var(--font-tech-local), monospace; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; opacity: 0; transition: opacity 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s; }
 .extraChannels > span:hover .copyButton,
 .extraChannels > span:focus-within .copyButton { opacity: 1; }
 .copyButton:hover { color: #051017; background: color-mix(in srgb, var(--color-highlight) 80%, white); box-shadow: 0 0 18px color-mix(in srgb, var(--color-highlight) 25%, transparent); }

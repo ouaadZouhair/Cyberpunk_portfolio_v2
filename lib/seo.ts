@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PAGE_PATHS, type Locale, type PageId } from "./locales";
+import { LOCALES, LOCALE_INFO, PAGE_PATHS, type Locale, type PageId } from "./locales";
 
 export const SITE = {
   url: "https://www.zouhairod.com",
@@ -23,6 +23,18 @@ export const isIndexable = process.env.SITE_INDEXABLE !== "false" &&
 
 type PageCopy = Record<PageId, { title: string; description: string }>;
 export const SEO_COPY: Record<Locale, PageCopy> = {
+  ar: {
+    home: { title: "إنشاء المواقع الإلكترونية في المغرب", description: "تطوير مواقع احترافية في المغرب مع Zouhair.od: مواقع تعريفية ومتاجر إلكترونية وتطبيقات ويب مخصّصة. مطوّر مستقل في الرباط. اطلب عرض سعر مجانياً." },
+    about: { title: "مطوّر ويب مستقل في الرباط", description: "تعرّف على محمد زهير وعاد، مطوّر ويب مستقل في الرباط بالمغرب. تواصل مباشرة مع مطوّر موقعك أو متجرك الإلكتروني أو تطبيق الويب." },
+    services: { title: "خدمات تطوير الويب في المغرب", description: "اكتشف خدمات تطوير الويب في المغرب: مواقع تعريفية ابتداءً من 2,990 درهم ومتاجر إلكترونية من 5,990 درهم وتطبيقات مخصّصة واستضافة وصيانة." },
+    projects: { title: "معرض مشاريع الويب والتجارة الإلكترونية", description: "اكتشف مشاريع المتاجر الإلكترونية والمواقع التعريفية وتطبيقات الويب. اطّلع على الواجهات والوظائف والتقنيات المستخدمة في كل مشروع." },
+    contact: { title: "تواصل مع مطوّر موقعك في المغرب", description: "تواصل مع محمد زهير وعاد في الرباط لمناقشة موقعك أو متجرك الإلكتروني أو تطبيقك عبر البريد الإلكتروني أو الهاتف أو واتساب." },
+    quote: { title: "عرض سعر مجاني لإنشاء موقعك في المغرب", description: "اطلب عرض سعر مجانياً وبدون التزام لإنشاء موقع في المغرب. أخبرني باحتياجات موقعك التعريفي أو متجرك أو تطبيقك أو خدمات الصيانة." },
+    website: { title: "إنشاء مواقع تعريفية في المغرب", description: "موقع تعريفي احترافي لعرض شركتك وخدماتك وتسهيل تواصل العملاء معك. تطوير في الرباط والمغرب ابتداءً من 2,990 درهم. اطلب عرض سعر مجانياً." },
+    ecommerce: { title: "إنشاء متاجر إلكترونية في المغرب", description: "أنشئ متجرك الإلكتروني في المغرب ابتداءً من 5,990 درهم: كتالوج المنتجات والمخزون والطلبات وتجربة شراء تناسب عملاءك. اطلب عرض سعرك." },
+    webApp: { title: "تطوير تطبيقات ويب مخصّصة في المغرب", description: "تطبيقات ويب مخصّصة في المغرب ابتداءً من 15,000 درهم: لوحات تحكم وإدارة بيانات وأتمتة سير العمل حسب متطلبات فريقك." },
+    hosting: { title: "استضافة المواقع وصيانتها في المغرب", description: "استضافة مواقع في المغرب ابتداءً من 790 درهماً سنوياً، مع إدارة النطاق والنسخ الاحتياطي والصيانة حسب احتياجاتك. ناقش متابعة موقعك التقنية." },
+  },
   fr: {
     home: { title: "Création de sites web au Maroc", description: "Création de sites web au Maroc avec Zouhair.od : sites vitrines, e-commerce et applications sur mesure. Développeur freelance à Rabat. Devis gratuit." },
     about: { title: "Développeur web freelance à Rabat", description: "Découvrez Mohammed Zouhair Ouaad, développeur web freelance à Rabat. Un interlocuteur direct pour vos projets de sites web et d'applications au Maroc." },
@@ -57,6 +69,7 @@ export function languageAlternates(page: PageId) {
   return {
     "fr-MA": absoluteUrl(PAGE_PATHS[page].fr),
     en: absoluteUrl(PAGE_PATHS[page].en),
+    "ar-MA": absoluteUrl(PAGE_PATHS[page].ar),
     "x-default": absoluteUrl(PAGE_PATHS[page].fr),
   };
 }
@@ -65,13 +78,14 @@ export function pageMetadata(page: PageId, locale: Locale): Metadata {
   const { title, description } = SEO_COPY[locale][page];
   const fullTitle = `${title} | ${SITE.name}`;
   const url = absoluteUrl(PAGE_PATHS[page][locale]);
-  const images = [{ url: absoluteUrl(SITE.image), width: 1200, height: 630, alt: `${SITE.name} — ${locale === "fr" ? "Développement web à Rabat, Maroc" : "Web development in Rabat, Morocco"}` }];
+  const imageDescriptions = { fr: "Développement web à Rabat, Maroc", en: "Web development in Rabat, Morocco", ar: "تطوير الويب في الرباط، المغرب" };
+  const images = [{ url: absoluteUrl(SITE.image), width: 1200, height: 630, alt: `${SITE.name} — ${imageDescriptions[locale]}` }];
   return {
     title: { absolute: fullTitle },
     description,
     alternates: { canonical: url, languages: languageAlternates(page) },
     robots: isIndexable ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } } : { index: false, follow: false },
-    openGraph: { type: "website", siteName: SITE.name, title: fullTitle, description, url, locale: locale === "fr" ? "fr_MA" : "en_US", alternateLocale: locale === "fr" ? ["en_US"] : ["fr_MA"], images },
+    openGraph: { type: "website", siteName: SITE.name, title: fullTitle, description, url, locale: LOCALE_INFO[locale].openGraph, alternateLocale: LOCALES.filter((language) => language !== locale).map((language) => LOCALE_INFO[language].openGraph), images },
     twitter: { card: "summary_large_image", title: fullTitle, description, images },
   };
 }

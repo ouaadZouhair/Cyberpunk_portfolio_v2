@@ -10,6 +10,20 @@ html {
   background-color: var(--color-dark, #0d0d1a);
 }
 
+html:lang(ar) {
+  --font-cyber-local: Tahoma, Arial, sans-serif;
+  --font-tech-local: Tahoma, Arial, sans-serif;
+}
+
+html:lang(ar) body { font-family: var(--font-tech-local); }
+html:lang(ar) body * { letter-spacing: normal; }
+html:lang(ar) :is(h1, h2, h3) {
+  font-family: var(--font-tech-local);
+  line-height: 1.5;
+}
+
+html[dir="rtl"] [data-directional] { transform: scaleX(-1); }
+
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--color-primary) transparent;

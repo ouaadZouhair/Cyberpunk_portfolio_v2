@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import CyberpunkBackground from "../effects/CyberpunkBackground";
 import { useTranslation } from "react-i18next";
-import { localizedPath } from "../../../lib/locales";
+import { getLocale, localizedPath } from "../../../lib/locales";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import { NAV_ITEMS } from "./navigation";
@@ -15,7 +15,7 @@ const paths = NAV_ITEMS.map((item) => item.href);
 export default function PortfolioShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { i18n } = useTranslation();
-  const locale = i18n.resolvedLanguage === "en" ? "en" : "fr";
+  const locale = getLocale(i18n.resolvedLanguage);
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") return;

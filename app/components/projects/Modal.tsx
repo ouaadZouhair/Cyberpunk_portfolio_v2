@@ -99,7 +99,7 @@ export default function Modal({ isOpen, onClose, project }: ModalProps) {
               <div className={styles.actions}>
                 <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className={styles.action}>
                   <ScrambleHover>{t("projectDialog.viewDemo")}</ScrambleHover>
-                  <FiArrowUpRight aria-hidden="true" />
+                  <FiArrowUpRight data-directional aria-hidden="true" />
                 </a>
               </div>
             )}

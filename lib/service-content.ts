@@ -1,5 +1,6 @@
 import type { Locale } from "./locales";
 import type { ServiceId } from "./service-catalog";
+import ar from "../lang/ArServices.json";
 
 type ServiceCopy = {
   heading: string;
@@ -14,6 +15,7 @@ type ServiceCopy = {
 };
 
 export const SERVICE_CONTENT: Record<Locale, Record<ServiceId, ServiceCopy>> = {
+  ar,
   fr: {
     website: {
       heading: "Création de site vitrine au Maroc",

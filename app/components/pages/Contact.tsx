@@ -90,6 +90,7 @@ export default function Contact() {
                   id="contact-email"
                   name="email"
                   type="email"
+                  dir="ltr"
                   autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
@@ -131,7 +132,7 @@ export default function Contact() {
                 />
               </div>
               <button type="submit" className={styles.primaryButton}>
-                <ScrambleHover>{t("contact.sendMessage")}</ScrambleHover> <FiArrowRight aria-hidden="true" />
+                <ScrambleHover>{t("contact.sendMessage")}</ScrambleHover> <FiArrowRight data-directional aria-hidden="true" />
               </button>
             </form>
           </section>
@@ -157,27 +158,27 @@ export default function Contact() {
               </div>
               <div className={styles.extraChannels}>
                 <span>
-                  <FaEnvelope aria-hidden="true" /> <span className={styles.channelValue}>{CONTACT_EMAIL}</span>
+                  <FaEnvelope aria-hidden="true" /> <span className={styles.channelValue} dir="ltr">{CONTACT_EMAIL}</span>
                   <button
                     type="button"
                     className={`${styles.copyButton} ${copiedChannel === "email" ? styles.copyButtonCopied : ""}`}
                     onClick={() => copyChannel("email", CONTACT_EMAIL)}
-                    aria-label="Copy email address"
+                    aria-label={t("contact.copyEmail")}
                   >
                     {copiedChannel === "email" ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
-                    <ScrambleHover>{copiedChannel === "email" ? "Copied" : "Copy"}</ScrambleHover>
+                    <ScrambleHover>{t(copiedChannel === "email" ? "contact.copied" : "contact.copy")}</ScrambleHover>
                   </button>
                 </span>
                 <span>
-                  <FaPhone aria-hidden="true" /> <span className={styles.channelValue}>+212 763 835 972</span>
+                  <FaPhone aria-hidden="true" /> <span className={styles.channelValue} dir="ltr">+212 763 835 972</span>
                   <button
                     type="button"
                     className={`${styles.copyButton} ${copiedChannel === "phone" ? styles.copyButtonCopied : ""}`}
                     onClick={() => copyChannel("phone", "+212 763 835 972")}
-                    aria-label="Copy phone number"
+                    aria-label={t("contact.copyPhone")}
                   >
                     {copiedChannel === "phone" ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
-                    <ScrambleHover>{copiedChannel === "phone" ? "Copied" : "Copy"}</ScrambleHover>
+                    <ScrambleHover>{t(copiedChannel === "phone" ? "contact.copied" : "contact.copy")}</ScrambleHover>
                   </button>
                 </span>
               </div>
@@ -200,7 +201,7 @@ export default function Contact() {
               </h2>
               <p className={styles.quoteDescription}>{t("contact.quote.description")}</p>
               <Link href="/devis" className={styles.quoteButton}>
-                <ScrambleHover>{t("contact.quote.button")}</ScrambleHover> <FiArrowUpRight aria-hidden="true" />
+                <ScrambleHover>{t("contact.quote.button")}</ScrambleHover> <FiArrowUpRight data-directional aria-hidden="true" />
               </Link>
             </section>
           </div>

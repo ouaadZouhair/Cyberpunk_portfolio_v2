@@ -21,7 +21,8 @@
     "switchLanguage": "Switch language to {{language}}",
     "previous": "Previous section",
     "next": "Next section",
-    "sectionNavigation": "Section navigation"
+    "sectionNavigation": "Section navigation",
+    "footer": "Services and quotation"
   },
   "hero": {
     "hello": "Hello_World",
@@ -41,6 +42,11 @@
       "maintenance": "Maintenance"
     },
     "imageAlt": "Website examples displayed on a laptop and mobile phones"
+  },
+  "homeServices": {
+    "title": "Digital solutions for your business in Morocco",
+    "description": "As an independent web developer in Rabat, I work with entrepreneurs, retailers and small businesses in Morocco. Explore a professional website for your business, an online store or a management tool tailored to the way you work.",
+    "quoteDescription": "Looking for an alternative to a web agency in Morocco? Work directly with the developer building your website, from initial requirements to technical support."
   },
   "servicesSection": {
     "headingLead": "Digital development",
@@ -395,6 +401,10 @@
       "description": "Get a personalized estimate based on your needs.",
       "button": "Start a project"
     },
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyEmail": "Copy email address",
+    "copyPhone": "Copy phone number",
     "phone": "Phone",
     "connectWithMe": "connect me",
     "currentStatus": "current status",
@@ -409,6 +419,7 @@
     }
   },
 
+  "notFound": { "message": "This page could not be found.", "home": "Return home" },
   "footer": "Created by Med Zouhair Ouaad. All rights reserved."
 
 

@@ -1,17 +1,29 @@
-export type Locale = "fr" | "en";
+export const LOCALES = ["fr", "en", "ar"] as const;
+export type Locale = (typeof LOCALES)[number];
 
-// French URLs remain unchanged. English pages have their own crawlable URLs.
+export const LOCALE_INFO = {
+  fr: { lang: "fr-MA", direction: "ltr", numberLocale: "fr-MA", openGraph: "fr_MA", name: "Français", label: "FR" },
+  en: { lang: "en", direction: "ltr", numberLocale: "en-US", openGraph: "en_US", name: "English", label: "EN" },
+  ar: { lang: "ar-MA", direction: "rtl", numberLocale: "ar-MA", openGraph: "ar_MA", name: "العربية", label: "ع" },
+} as const;
+
+export function getLocale(language?: string): Locale {
+  const locale = language?.split("-")[0];
+  return LOCALES.find((supported) => supported === locale) ?? "fr";
+}
+
+// French URLs remain unchanged. Other languages have their own crawlable URLs.
 export const PAGE_PATHS = {
-  home: { fr: "/", en: "/en" },
-  about: { fr: "/about", en: "/en/about" },
-  services: { fr: "/services", en: "/en/services" },
-  projects: { fr: "/projects", en: "/en/projects" },
-  contact: { fr: "/contact", en: "/en/contact" },
-  quote: { fr: "/devis", en: "/en/quote" },
-  website: { fr: "/services/site-vitrine", en: "/en/services/business-website" },
-  ecommerce: { fr: "/services/ecommerce", en: "/en/services/ecommerce" },
-  webApp: { fr: "/services/application-web", en: "/en/services/web-application" },
-  hosting: { fr: "/services/hebergement-maintenance", en: "/en/services/hosting-maintenance" },
+  home: { fr: "/", en: "/en", ar: "/ar" },
+  about: { fr: "/about", en: "/en/about", ar: "/ar/about" },
+  services: { fr: "/services", en: "/en/services", ar: "/ar/services" },
+  projects: { fr: "/projects", en: "/en/projects", ar: "/ar/projects" },
+  contact: { fr: "/contact", en: "/en/contact", ar: "/ar/contact" },
+  quote: { fr: "/devis", en: "/en/quote", ar: "/ar/quote" },
+  website: { fr: "/services/site-vitrine", en: "/en/services/business-website", ar: "/ar/services/business-website" },
+  ecommerce: { fr: "/services/ecommerce", en: "/en/services/ecommerce", ar: "/ar/services/ecommerce" },
+  webApp: { fr: "/services/application-web", en: "/en/services/web-application", ar: "/ar/services/web-application" },
+  hosting: { fr: "/services/hebergement-maintenance", en: "/en/services/hosting-maintenance", ar: "/ar/services/hosting-maintenance" },
 } as const;
 
 export type PageId = keyof typeof PAGE_PATHS;

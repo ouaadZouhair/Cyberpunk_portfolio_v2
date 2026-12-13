@@ -23,6 +23,9 @@ export default function ScrambleHover({ children, className = "" }: { children: 
     const label = labelRef.current;
     if (!label) return;
 
+    // Arabic letters must remain connected; per-character overlays break shaping.
+    if (/\p{Script=Arabic}/u.test(children)) return;
+
     const trigger = label.closest<HTMLElement>("a, button") ?? label;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const characters = Array.from(children);

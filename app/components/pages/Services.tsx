@@ -6,14 +6,14 @@ import ScrambleHover from "../shared/ScrambleHover";
 import { FiArrowUpRight, FiGrid, FiMonitor, FiServer, FiShoppingCart } from "react-icons/fi";
 import styles from "./Services.module.css";
 import { SERVICE_CATALOG } from "../../../lib/service-catalog";
-import { PAGE_PATHS } from "../../../lib/locales";
+import { getLocale, LOCALE_INFO, PAGE_PATHS } from "../../../lib/locales";
 
 const SERVICE_ICONS = { website: FiMonitor, ecommerce: FiShoppingCart, webApp: FiGrid, hosting: FiServer };
 const SERVICE_ITEMS = SERVICE_CATALOG.map((service) => ({ ...service, Icon: SERVICE_ICONS[service.id] }));
 
 export default function Services() {
   const { t, i18n } = useTranslation();
-  const priceFormatter = new Intl.NumberFormat(i18n.resolvedLanguage === "en" ? "en-US" : "fr-FR");
+  const priceFormatter = new Intl.NumberFormat(LOCALE_INFO[getLocale(i18n.resolvedLanguage)].numberLocale);
 
   return (
     <section className={`page-container page-section ${styles.servicesPage}`} aria-labelledby="services-heading">
@@ -48,7 +48,7 @@ export default function Services() {
                 aria-label={`${t("servicesSection.exploreService")} : ${t(`servicesSection.items.${id}.title`)}`}
               >
                 <ScrambleHover>{t("servicesSection.exploreService")}</ScrambleHover>
-                <FiArrowUpRight aria-hidden="true" />
+                <FiArrowUpRight data-directional aria-hidden="true" />
               </Link>
             </div>
           </article>

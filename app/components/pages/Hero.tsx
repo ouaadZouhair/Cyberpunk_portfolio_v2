@@ -40,7 +40,7 @@ export default function Hero({ locale }: { locale: Locale }) {
             href="/projects"
             className={`${styles.button} ${styles.secondaryButton}`}
             textColor="text-white"
-            endIcon={<FiArrowUpRight aria-hidden="true" />}
+            endIcon={<FiArrowUpRight data-directional aria-hidden="true" />}
           />
         </div>
       </div>
