@@ -13,8 +13,8 @@
   min-height: 72px;
   align-items: center;
   gap: 16px;
-  width: 100%;
-  max-width: 1440px;
+  width: calc(100% - 5px);
+  max-width: 1435px;
   margin: 0 auto;
   padding: 12px 16px;
   border: 1px solid rgba(66, 95, 112, 0.14);
@@ -38,7 +38,7 @@
 
 .brandLogo {
   display: block;
-  width: clamp(170px, 17vw, 230px);
+  width: clamp(140px, 14vw, 190px);
   height: auto;
   object-fit: contain;
 }
@@ -67,10 +67,10 @@
 .navLinks {
   display: grid;
   width: 100%;
-  max-width: 700px;
+  max-width: 870px;
   min-width: 0;
   flex: 1 1 auto;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(max-content, 1fr));
   gap: 4px;
   margin-inline: auto;
 }
@@ -78,8 +78,10 @@
 .navLink {
   position: relative;
   display: flex;
+  width: calc(100% - 5px);
   min-width: 0;
   height: 48px;
+  justify-self: center;
   flex-direction: row;
   align-items: center;
   justify-content: center;
@@ -113,15 +115,42 @@
 .navLink:hover { color: #ecfbfd; background: rgba(35, 53, 62, 0.95); }
 .navLink[data-active="true"] { color: #00ecf3; background: rgba(27, 54, 60, 0.92); text-shadow: 0 0 11px rgba(0, 235, 242, 0.25); }
 .navLink:hover::after, .navLink[data-active="true"]::after { transform: scaleX(1); }
-.navLink:hover .linkLabel { animation: label-glitch 0.27s steps(2, end) 1; }
 .linkNumber {
   color: #7f8e9c;
-  font-size: clamp(19px, 1.6vw, 22px);
+  font-size: clamp(18px, calc(1.75vw - 3px), 21px);
   font-weight: 700;
   line-height: 1;
 }
-.linkLabel { font-size: clamp(14px, 1.2vw, 17px); }
+.linkLabel { font-size: clamp(13px, calc(1.35vw - 3px), 16px); }
 .navLink[data-active="true"] .linkNumber { color: #00ecf3; }
+
+.quoteButton {
+  display: inline-flex;
+  min-height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 1px solid var(--color-highlight);
+  border-radius: 6px;
+  color: #051017;
+  background: var(--color-highlight);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.quoteButton:hover {
+  background: color-mix(in srgb, var(--color-highlight) 80%, white);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-highlight) 25%, transparent);
+}
+
+.quoteButton:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
+.mobileQuote { margin-top: 24px; }
 
 .mobileLink { position: relative; }
 
@@ -170,27 +199,27 @@
 .mobileLink[data-active="true"] { border-left: 2px solid #00ffe7; color: #76faff; background: rgba(0, 255, 231, 0.075); text-shadow: 0 0 16px rgba(0, 255, 231, 0.2); }
 .mobileLink[data-active="true"] .mobileNumber { color: #00ecf3; }
 
-@keyframes label-glitch {
-  0%, 70%, 100% { text-shadow: none; transform: translateX(0); }
-  75% { text-shadow: -1px 0 #00ffe7, 1px 0 #ff00ff; transform: translateX(-1px); }
-  82% { text-shadow: 1px 0 #00ffe7, -1px 0 #ff00ff; transform: translateX(1px); }
-}
-
 @media (min-width: 1024px) { .mobileOverlay { display: none; } }
 
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .navLink { gap: 6px; padding-inline: 6px; }
+  .linkNumber { font-size: 15px; }
+  .linkLabel { font-size: 11px; }
+}
+
 @media (max-width: 1023px) {
-  .hud { justify-content: space-between; gap: 8px; padding: 8px 10px; }
+  .hud { width: 100%; justify-content: space-between; gap: 8px; padding: 8px 10px; }
   .navLinks { display: none; }
+  .desktopQuote { display: none; }
   .menuToggle { display: grid; }
 }
 
 @media (max-width: 380px) {
-  .brandLogo { width: 155px; }
+  .brandLogo { width: 130px; }
   .brand { gap: 7px; }
   .topActions { gap: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brandMark, .navLink, .navLink::after, .menuToggle, .mobileOverlay, .mobileLink { transition: none; }
-  .navLink:hover .linkLabel { animation: none; }
+  .brandMark, .navLink, .navLink::after, .quoteButton, .menuToggle, .mobileOverlay, .mobileLink { transition: none; }
 }

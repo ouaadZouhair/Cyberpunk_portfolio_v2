@@ -2,10 +2,12 @@
     "navigation": {
     "loading": "Chargement de la page...",
     "home": "Accueil",
-    "about": "À Propos",
+    "services": "Services",
+    "about": "À propos",
     "projects": "Projets",
-    "work": "Projets",
+    "work": "Réalisations",
     "contact": "Contact",
+    "freeQuote": "Devis gratuit",
     "available": "Ouvert aux projets",
     "availableShort": "Disponible",
     "systemOnline": "Système en ligne",
@@ -13,6 +15,7 @@
     "mobile": "Navigation mobile",
     "openMenu": "Ouvrir le menu de navigation",
     "closeMenu": "Fermer le menu de navigation",
+    "language": "Langue",
     "switchLanguage": "Passer la langue en {{language}}",
     "previous": "Section précédente",
     "next": "Section suivante",
@@ -20,111 +23,380 @@
   },
   "documentTitles": {
     "home": "Zouhair.od",
+    "services": "Services - Zouhair.od",
     "about": "À propos - Zouhair.od",
     "work": "Projets - Zouhair.od",
-    "contact": "Contact - Zouhair.od"
+    "contact": "Contact - Zouhair.od",
+    "quote": "Devis gratuit - Zouhair.od"
   },
   "hero": {
     "hello": "Bonjour_Le_Monde",
-    "title": "Développeur Web",
+    "title": "DÉVELOPPEMENT WEB & SOLUTIONS DIGITALES",
     "subtitle": {
-      "design": "Design",
-      "code": "Code",
-      "deploy": "Déploiement"
+      "imagine": "Imaginer",
+      "build": "Créer",
+      "grow": "Évoluer"
     },
     "online": "En ligne",
-    "description": "Je développe des sites et des applications web performants qui aident les entreprises à attirer des clients, à renforcer leur crédibilité et à se développer en ligne.",
-    "connect": "Lancer un projet",
-    "view_projects": "Explorer les projets"
+    "description": "Je crée des sites web performants, des boutiques en ligne et des solutions digitales sur mesure pour développer votre activité.",
+    "connect": "MES SERVICES",
+    "view_projects": "MES RÉALISATIONS",
+    "services": {
+      "development": "Développement sur mesure",
+      "hosting": "Hébergement",
+      "maintenance": "Maintenance"
+    }
+  },
+  "servicesSection": {
+    "headingLead": "MES",
+    "headingAccent": "SERVICES_",
+    "description": "Des solutions digitales sur mesure pour développer votre activité, de la création à la maintenance.",
+    "startingAt": "À partir de",
+    "hostingStartingAt": "Hébergement à partir de",
+    "price": "{{amount}} DH",
+    "perYear": "/an",
+    "viewDetails": "Voir les détails",
+    "viewDetailsFor": "Voir les détails de {{service}}",
+    "detailsHeading": "Détails du service",
+    "closeDetails": "Fermer les détails du service",
+    "featuresHeading": "En détail",
+    "requestQuote": "Demander un devis",
+    "items": {
+      "website": {
+        "title": "Création de sites web",
+        "description": "Des sites professionnels pour présenter votre activité et attirer de nouveaux clients.",
+        "details": "Un site vitrine pour présenter votre entreprise, mettre en valeur vos services et faciliter la prise de contact avec vos clients.",
+        "features": [
+          "Présentation de votre activité et de vos prestations",
+          "Interface adaptée aux mobiles, tablettes et ordinateurs",
+          "Mise en avant de vos coordonnées et moyens de contact"
+        ]
+      },
+      "ecommerce": {
+        "title": "Création E-commerce",
+        "description": "Boutiques en ligne avec gestion des produits, stocks, commandes et paiements.",
+        "details": "Une boutique en ligne pour présenter vos produits et gérer votre activité commerciale depuis une interface dédiée.",
+        "features": [
+          "Catalogue de produits et gestion des stocks",
+          "Panier, commandes et parcours d’achat",
+          "Intégration des moyens de paiement adaptés à votre boutique"
+        ]
+      },
+      "webApp": {
+        "title": "Applications web sur mesure",
+        "description": "Solutions personnalisées pour digitaliser et automatiser vos processus métier.",
+        "details": "Une application pensée autour de vos méthodes de travail pour centraliser vos données et simplifier vos tâches quotidiennes.",
+        "features": [
+          "Fonctionnalités définies selon vos besoins métier",
+          "Automatisation de vos processus et tâches répétitives",
+          "Interfaces de gestion et accès adaptés aux utilisateurs"
+        ]
+      },
+      "hosting": {
+        "title": "Hébergement & maintenance",
+        "description": "Hébergement, nom de domaine, sécurité, sauvegardes et assistance technique.",
+        "details": "Un accompagnement technique pour héberger votre site et assurer son suivi après sa mise en ligne.",
+        "features": [
+          "Hébergement et gestion du nom de domaine",
+          "Suivi de la sécurité et sauvegardes",
+          "Maintenance et assistance technique"
+        ]
+      }
+    }
   },
   "about": {
-    "title": "mon parcours",
-    "intro": "Passionné par le développement web depuis 2020, je transforme mes idées en expériences digitales modernes, rapides et intuitives.",
-    "education": "Je suis Mohammed Zouhair Ouaad, développeur web full-stack diplômé de l’ISTA NTIC Hay Riad à Rabat. Je crée des solutions performantes, sécurisées et centrées sur l’utilisateur.",
-    "philosophy": "Chaque projet est une collaboration basée sur l’écoute, la créativité et l’innovation. Toujours curieux, je relève de nouveaux défis pour progresser et évoluer."
+    "title": "À propos de moi",
+    "role": "Développeur web",
+    "experience": "2+ ans d’expérience",
+    "headings": {
+      "identity": "QUI SUIS-JE ?",
+      "services": "CE QUE JE FAIS",
+      "philosophy": "MA PHILOSOPHIE"
+    },
+    "profile": {
+      "title": "Mon profil",
+      "availabilityLabel": "Disponibilité",
+      "specialtyLabel": "Spécialité",
+      "specialty": "Développement web",
+      "locationLabel": "Localisation",
+      "location": "Rabat, Maroc",
+      "experienceLabel": "Expérience",
+      "experience": "2+ ans",
+      "focusLabel": "Activité",
+      "focus": "Solutions digitales"
+    },
+    "intro": "Je suis Mohammed Zouhair Ouaad, développeur web indépendant basé à Rabat. Passionné par le web et l'entrepreneuriat, j'aide les entreprises à concrétiser leurs idées à travers des solutions digitales adaptées à leur activité.",
+    "services": "Je conçois des sites web professionnels, des boutiques en ligne et des applications sur mesure pour vous aider à gagner en visibilité, attirer de nouveaux clients et simplifier votre quotidien.",
+    "philosophy": "Au-delà du développement, je crois aux relations humaines, à la confiance et à la collaboration. Je prends le temps de comprendre votre activité pour vous proposer une solution adaptée à vos objectifs, vos besoins et votre budget."
+  },
+  "whyChooseSection": {
+    "title": "Pourquoi me choisir ?",
+    "items": {
+      "tailored": {
+        "title": "Solutions sur mesure",
+        "description": "Chaque entreprise est unique. Je crée des solutions adaptées à vos besoins, vos objectifs et votre budget."
+      },
+      "performance": {
+        "title": "Performance & qualité",
+        "description": "Des sites rapides, responsives et modernes, conçus pour offrir une expérience utilisateur fluide."
+      },
+      "security": {
+        "title": "Sécurité & fiabilité",
+        "description": "Je respecte les bonnes pratiques de développement pour créer des solutions sécurisées, fiables et faciles à maintenir."
+      },
+      "communication": {
+        "title": "Communication transparente",
+        "description": "Des tarifs clairs, une communication honnête et des points réguliers tout au long de votre projet."
+      },
+      "support": {
+        "title": "Accompagnement continu",
+        "description": "Du développement à la mise en ligne et à la maintenance, je vous accompagne au-delà du lancement de votre site."
+      },
+      "business": {
+        "title": "Une approche centrée sur votre activité",
+        "description": "Je ne crée pas seulement des sites web. Je conçois des solutions digitales pensées pour accompagner la croissance de votre entreprise."
+      }
+    }
+  },
+  "processSection": {
+    "title": "Comment je travaille",
+    "steps": {
+      "discovery": {
+        "title": "Découverte & analyse",
+        "description": "Échange sur votre activité, vos objectifs, vos besoins et votre budget."
+      },
+      "proposal": {
+        "title": "Devis & proposition",
+        "description": "Un devis clair avec les fonctionnalités, les tarifs et les délais."
+      },
+      "development": {
+        "title": "Conception & développement",
+        "description": "Validation du design et développement du site web."
+      },
+      "launch": {
+        "title": "Tests & mise en ligne",
+        "description": "Tests, configuration de l’hébergement, connexion du domaine et mise en ligne."
+      },
+      "support": {
+        "title": "Formation & accompagnement",
+        "description": "Formation à la prise en main, assistance technique et maintenance en option."
+      }
+    }
   },
   "skills": "COMPÉTENCES",
   "skillsSection": {
+    "overview": "Tout",
+    "skillCount": "{{count}} compétences",
     "description": "Les technologies que j’utilise pour concevoir, développer, déployer et maintenir des expériences web modernes.",
     "frontEnd": "Front-end",
     "backEnd": "Back-end & Données",
     "tools": "Outils & Plateformes"
   },
   "workSection": {
-    "eyebrow": "ARCHIVE PROJETS // SÉLECTION",
-    "title": "Projets sélectionnés",
-    "headingLead": "PROJETS",
-    "headingAccent": "SÉLECTIONNÉS_",
-    "description": "Une collection d’expériences web réalisées autour de systèmes full-stack, de l’e-commerce et d’interfaces front-end soignées.",
+    "eyebrow": "PORTFOLIO — ZOUHAIR.OD",
+    "title": "Mes réalisations",
+    "description": "Découvrez mes projets web et les solutions digitales que je développe.",
     "filtersLabel": "Filtrer les projets",
+    "discover": "Découvrir le projet",
+    "discoverFor": "Découvrir le projet {{project}}",
+    "categories": {
+      "ecommerce": "E-commerce",
+      "showcase": "Site vitrine",
+      "webApp": "Application web"
+    },
     "filters": {
-      "all": "Tous",
-      "fullStack": "Full-stack",
-      "frontEnd": "Front-end",
-      "ecommerce": "E-commerce"
+      "all": "Tous les projets",
+      "ecommerce": "E-commerce",
+      "showcase": "Sites vitrines",
+      "webApp": "Applications web"
     }
   },
 
+  "projectDialog": {
+    "caseStudy": "Étude de cas",
+    "objective": "Objectif du projet",
+    "features": "Fonctionnalités",
+    "technologies": "Technologies utilisées",
+    "viewDemo": "Voir la démo",
+    "similarProject": "Projet similaire",
+    "sourceCode": "Voir le code source",
+    "close": "Fermer les détails du projet",
+    "preview": "Aperçu de {{project}}"
+  },
   "projects": [
   {
     "title": "Epic7ata Store",
+    "summary": "Boutique de vêtements",
+    "objective": "Créer une boutique de vêtements en ligne pour les fans d’anime et de pop culture au Maroc.",
+    "features": [
+      "Catalogue de produits",
+      "Personnalisation des designs",
+      "Panier et parcours de commande",
+      "Gestion des produits et des commandes",
+      "Interface responsive"
+    ],
     "description": "Epic7ata est une boutique de vêtements basée sur la stack MERN destinée aux fans d'anime et de pop-culture au Maroc. Elle propose la navigation des produits, la personnalisation de design, le panier, le paiement et la gestion administrative, avec livraison dans toutes les villes marocaines."
   },
   {
     "title": "Bankist Dashboard",
+    "summary": "Tableau de bord bancaire",
+    "objective": "Proposer une interface bancaire pour consulter ses opérations et gérer les actions courantes d’un compte.",
+    "features": [
+      "Connexion utilisateur",
+      "Historique des transactions",
+      "Virements entre comptes",
+      "Demandes de prêt"
+    ],
     "description": "Bankist est un tableau de bord bancaire moderne construit avec HTML, CSS et JavaScript pur. Il comprend la connexion utilisateur, l'historique des transactions, les virements, les demandes de prêt et des mises à jour dynamiques de l'interface pour une expérience fluide."
   },
   {
     "title": "Page d'accueil Bankist",
+    "summary": "Site vitrine bancaire",
+    "objective": "Présenter les services d’une banque fictive dans un site vitrine clair et interactif.",
+    "features": [
+      "Présentation des services bancaires",
+      "Navigation et défilement fluides",
+      "Sections animées",
+      "Affichage adapté aux mobiles"
+    ],
     "description": "Une page d'accueil élégante et réactive pour une banque fictive, construite avec HTML, CSS et JavaScript. Elle propose un défilement fluide, des sections animées et des éléments interactifs pour mettre en valeur les services bancaires modernes."
   },
   {
-    "title": "Topico Store - Front-end",
+    "title": "Topico Store",
+    "summary": "Interface e-commerce",
+    "objective": "Concevoir une interface e-commerce claire pour présenter un catalogue de produits technologiques et faciliter la navigation.",
+    "features": [
+      "Catalogue de produits",
+      "Recherche et filtres de produits",
+      "Interface de panier",
+      "Mise en page responsive"
+    ],
     "description": "Topico Store est un front-end moderne et réactif pour un site e-commerce technologique. Construit avec HTML, CSS et JavaScript, il comprend des listes de produits, des filtres, une interface de panier et une interface utilisateur soignée axée sur les gadgets."
   },
   {
-    "title": "Forkify - Front-end",
+    "title": "Forkify",
+    "summary": "Application de recettes",
+    "objective": "Faciliter la recherche de recettes à partir d’ingrédients ou de mots-clés et présenter les informations de préparation.",
+    "features": [
+      "Recherche de recettes",
+      "Données récupérées via une API",
+      "Détails de préparation et de cuisson",
+      "Interface responsive"
+    ],
     "description": "Forkify est une application web réactive pour trouver des recettes saines. Construite avec HTML, CSS et JavaScript, elle utilise une API pour rechercher des recettes par ingrédients ou mots-clés, affichant les résultats avec détails et images."
   },
   {
     "title": "Portfolio Développeur",
+    "summary": "Portfolio personnel",
+    "objective": "Présenter mes compétences et mes projets dans un portfolio personnel accessible sur tous les écrans.",
+    "features": [
+      "Présentation du développeur",
+      "Galerie de projets",
+      "Mode sombre",
+      "Design responsive"
+    ],
     "description": "Un site portfolio personnel créé avec HTML, CSS, JavaScript et Tailwind CSS. Il comprend un design réactif et un mode sombre pour présenter les projets et compétences avec un look moderne."
   },
   {
-    "title": "7titaaa shop",
+    "title": "7titaaa Shop",
+    "summary": "Boutique en ligne",
+    "objective": "Présenter une marque de streetwear et permettre aux visiteurs de découvrir sa sélection de vêtements vintage.",
+    "features": [
+      "Mise en avant de la marque et de ses collections",
+      "Catalogue de vêtements",
+      "Navigation en français et en anglais",
+      "Interface responsive"
+    ],
     "description": "7tita est une marque marocaine de streetwear inspirée par le skateboard, le hip-hop et la culture vintage. Fondée en 2023, la marque propose des pièces vintage de seconde main authentiques, alliant style urbain, caractère et originalité."
   }
 ],
     "featured_work": "travaux en vedette",
     "other_work": "autres travaux",
 
+  "quotePage": {
+    "eyebrow": "Devis gratuit",
+    "headingLead": "Parlons de",
+    "headingAccent": "votre projet.",
+    "description": "Obtenez un devis personnalisé, gratuit et sans engagement.",
+    "emailSubject": "Nouvelle demande de devis — Zouhair.od",
+    "projectType": {
+      "title": "Quel type de projet souhaitez-vous réaliser ?",
+      "options": {
+        "website": "Site vitrine",
+        "ecommerce": "Boutique E-commerce",
+        "webApp": "Application web sur mesure",
+        "redesign": "Refonte de site web",
+        "other": "Autre projet"
+      }
+    },
+    "needs": {
+      "title": "Quels sont vos besoins ?",
+      "unspecified": "Non précisés",
+      "options": {
+        "design": "Design personnalisé",
+        "payments": "Paiement en ligne",
+        "inventory": "Gestion des stocks",
+        "multilingual": "Site multilingue",
+        "hosting": "Hébergement et nom de domaine",
+        "maintenance": "Maintenance technique",
+        "seo": "Référencement SEO"
+      }
+    },
+    "budget": {
+      "title": "Votre budget estimé",
+      "options": {
+        "under3000": "Moins de 3 000 DH",
+        "from3000to6000": "3 000 – 6 000 DH",
+        "from6000to12000": "6 000 – 12 000 DH",
+        "over12000": "Plus de 12 000 DH",
+        "discuss": "À discuter"
+      }
+    },
+    "contact": {
+      "title": "Vos coordonnées",
+      "name": "Nom complet",
+      "email": "Adresse e-mail",
+      "phone": "Téléphone / WhatsApp",
+      "message": "Description du projet"
+    },
+    "placeholder": {
+      "name": "Votre nom",
+      "email": "contact@entreprise.ma",
+      "message": "Parlez-moi de votre activité et de votre projet…"
+    },
+    "submit": "Demander mon devis gratuit"
+  },
+
     "contact": {
       "letsConnect": "entrons en contact",
-      "headingLead": "PARLONS",
-      "headingAccent": "ENSEMBLE_",
-      "intro": "Un projet en tête ? Envoyez-moi un message et créons quelque chose ensemble.",
-      "newTransmission": "NOUVELLE TRANSMISSION",
+      "headingLead": "Parlons de",
+      "headingAccent": "votre projet.",
+      "intro": "Une idée, une question ou un projet en tête ? Je suis à votre écoute pour comprendre vos besoins et vous proposer une solution adaptée à votre activité.",
+      "introClosing": "Échangeons ensemble et donnons vie à votre projet.",
+      "newTransmission": "Envoyez-moi un message",
       "fullName": "NOM COMPLET",
       "email": "EMAIL",
-      "projectType": "TYPE DE PROJET",
-      "selectService": "Choisissez un service",
-      "services": {
-        "website": "Site web / page d'accueil",
-        "webApp": "Application web",
-        "ecommerce": "E-commerce",
-        "collaboration": "Collaboration",
+      "subject": "SUJET",
+      "subjectOptions": {
+        "generalInquiry": "Demande d'information",
+        "newProject": "Nouveau projet",
+        "businessCollaboration": "Collaboration professionnelle",
+        "hostingMaintenance": "Hébergement et maintenance",
+        "technicalSupport": "Assistance technique",
         "other": "Autre"
       },
-      "continue": "CONTINUER",
-      "back": "RETOUR",
-      "subject": "SUJET",
       "message": "MESSAGE",
       "sendMessage": "ENVOYER LE MESSAGE",
-      "communicationChannels": "CANAUX_DE_COMMUNICATION",
-      "developerStatus": "STATUT_DÉVELOPPEUR",
-      "statusAvailable": "Ouvert à de nouveaux projets",
+      "communicationChannels": "Contact direct",
+      "developerStatus": "Disponibilité",
+      "statusAvailable": "Disponible pour vos projets",
       "statusLocation": "Maroc / à distance",
       "statusResponse": "Répond généralement en quelques heures",
+      "quote": {
+        "title": "Vous avez un projet précis ?",
+        "description": "Obtenez une estimation personnalisée selon vos besoins.",
+        "button": "Demander un devis gratuit"
+      },
       "phone": "Téléphone",
       "connectWithMe": "connectez moi",
       "currentStatus": "état actuel",
@@ -134,11 +406,11 @@
       "placeholder": {
         "name": "Entrez votre nom",
         "email": "Entrez votre email",
-        "subject": "Quel est votre sujet",
+        "subject": "Choisissez un sujet",
         "message": "Entrez votre message"
       }
     },
 
-  "footer": "Créé avec ❤️ par Zouhair Ouaad. Tous droits réservés."
+  "footer": "Créé par Med Zouhair Ouaad. Tous droits réservés."
 
 }

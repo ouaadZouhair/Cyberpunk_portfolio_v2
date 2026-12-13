@@ -1,9 +1,38 @@
-.preview { position: relative; width: 100%; height: 100%; transition: transform 0.6s ease-out; }
+.card { min-width: 0; }
+
+.previewButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: #222;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  transition: transform 0.4s ease-out;
+}
+.image { object-fit: cover; object-position: center; opacity: 0; transition: opacity 0.3s; }
+.imageLoaded { opacity: 1; }
+.info { padding-top: 12px; }
+.title { margin: 0; color: #f5f5f5; font-size: clamp(17px, 1.5vw, 20px); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.summary { margin: 5px 0 0; color: #aeb2b9; font-size: 14px; line-height: 1.5; }
+.previewButton:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 4px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .card:hover .preview { transform: scale(1.15); }
+  .previewButton:hover { border-color: var(--color-highlight); }
+  .previewButton:hover .preview { transform: scale(1.03); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .preview { transition: none; }
+  .previewButton,
+  .preview,
+  .image { transition: none; }
 }

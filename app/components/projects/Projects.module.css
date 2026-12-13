@@ -1,5 +1,7 @@
 .projectsPage {
   padding-top: clamp(24px, 5vw, 64px);
+  color: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .header {
@@ -28,6 +30,7 @@
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.045em;
+  text-transform: uppercase;
 }
 
 .header h1 span {
@@ -39,81 +42,65 @@
   max-width: 690px;
   margin: 18px 0 0;
   color: rgba(224, 224, 224, 0.72);
+  font-family: var(--font-tech-local), monospace;
   font-size: clamp(0.9rem, 1.5vw, 1.08rem);
   line-height: 1.65;
-}
-
-.filterBar {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  align-items: center;
-  margin-bottom: clamp(24px, 4vw, 38px);
-}
-
-.filterPrompt {
-  color: rgba(224, 224, 224, 0.5);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
 }
 
 .filters {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  margin-bottom: 20px;
   gap: 8px;
 }
 
 .filter,
 .activeFilter {
-  position: relative;
   display: inline-flex;
-  gap: 11px;
   align-items: center;
-  min-height: 36px;
-  padding: 7px 10px 7px 13px;
-  border: 1px solid rgba(0, 255, 231, 0.28);
-  background: rgba(0, 0, 0, 0.42);
-  color: rgba(224, 224, 224, 0.68);
-  font: 0.7rem var(--font-tech-local), monospace;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  transition: border-color 180ms ease, color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background: rgba(20, 22, 25, 0.8);
+  color: #f5f5f5;
+  font: 400 13px / 1.4 Arial, Helvetica, sans-serif;
+  transition: border-color 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
-.filter sup,
-.activeFilter sup {
-  color: var(--color-highlight);
-  font-size: 0.55rem;
-}
-
-.filter:hover {
-  border-color: var(--color-primary);
-  color: #fff;
+.filter:hover,
+.activeFilter:hover {
+  border-color: var(--color-highlight);
+  color: #051017;
+  background: color-mix(in srgb, var(--color-highlight) 80%, white);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-highlight) 25%, transparent);
 }
 
 .activeFilter {
-  border-color: var(--color-primary);
-  background: rgba(0, 255, 231, 0.12);
-  color: var(--color-primary);
-  box-shadow: inset 3px 0 var(--color-secondary), 0 0 12px rgba(0, 255, 231, 0.1);
+  border-color: var(--color-highlight);
+  background: var(--color-highlight);
+  color: #051017;
 }
 
-@media (max-width: 720px) {
-  .filterBar { display: block; }
-  .filterPrompt {
-    display: block;
-    margin-bottom: 12px;
-  }
-  .filters { justify-content: flex-start; }
+.filter:focus-visible,
+.activeFilter:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px 20px;
+}
+
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 420px) {
   .filter,
   .activeFilter {
     flex: 1 1 calc(50% - 8px);
-    justify-content: space-between;
+    justify-content: center;
   }
 }
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import ScrambleHover from "../shared/ScrambleHover";
 import { FaDocker, FaNodeJs, FaPalette, FaReact } from "react-icons/fa";
 import { GrMysql } from "react-icons/gr";
 import { IoLogoLaravel } from "react-icons/io5";
@@ -63,10 +64,10 @@ export default function SkillsSection() {
   const { t } = useTranslation();
   const [activeView, setActiveView] = useState<SkillView>("all");
   const tabs: { id: SkillView; label: string; accessibleLabel: string }[] = [
-    { id: "all", label: "overview.sys", accessibleLabel: t("skills") },
-    { id: "front-end", label: "frontend.ui", accessibleLabel: t("skillsSection.frontEnd") },
-    { id: "back-end", label: "backend.api", accessibleLabel: t("skillsSection.backEnd") },
-    { id: "tools", label: "tools.cfg", accessibleLabel: t("skillsSection.tools") },
+    { id: "all", label: t("skillsSection.overview"), accessibleLabel: t("skillsSection.overview") },
+    { id: "front-end", label: t("skillsSection.frontEnd"), accessibleLabel: t("skillsSection.frontEnd") },
+    { id: "back-end", label: t("skillsSection.backEnd"), accessibleLabel: t("skillsSection.backEnd") },
+    { id: "tools", label: t("skillsSection.tools"), accessibleLabel: t("skillsSection.tools") },
   ];
   const visibleGroups = activeView === "all"
     ? skillGroups
@@ -89,11 +90,13 @@ export default function SkillsSection() {
               onClick={() => setActiveView(tab.id)}
               key={tab.id}
             >
-              <i aria-hidden="true" />{tab.label}
+              <i aria-hidden="true" /><ScrambleHover>{tab.label}</ScrambleHover>
             </button>
           ))}
         </div>
-        <span className={styles.online}><i aria-hidden="true" /> SYSTEM_ONLINE</span>
+        <span className={styles.summary}>
+          {t("skillsSection.skillCount", { count: skillGroups.reduce((count, group) => count + group.skills.length, 0) })}
+        </span>
       </div>
 
       <div className={styles.consoleBody}>
@@ -117,7 +120,7 @@ export default function SkillsSection() {
               <header className={styles.groupHeader}>
                 <span className={styles.groupIndex}>[{group.id}]</span>
                 <h3>{t(group.titleKey)}</h3>
-                <span className={styles.moduleCount}>{String(group.skills.length).padStart(2, "0")} MOD</span>
+                <span className={styles.moduleCount}>{t("skillsSection.skillCount", { count: group.skills.length })}</span>
               </header>
 
               <ul className={styles.skillList}>

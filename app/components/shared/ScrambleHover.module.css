@@ -1,0 +1,16 @@
+.label {
+  position: relative;
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: bottom;
+}
+
+.hiddenSource { opacity: 0; }
+
+.visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}

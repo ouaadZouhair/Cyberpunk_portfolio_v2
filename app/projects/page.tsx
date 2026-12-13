@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Projects from "../components/projects/Projects";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Projects",
   description: "Explore selected full-stack, front-end, and e-commerce projects by Mohammed Zouhair Ouaad.",
 };
 

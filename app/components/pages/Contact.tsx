@@ -1,15 +1,18 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent, type MouseEvent } from "react";
+import { useState, type ChangeEvent } from "react";
+import Link from "next/link";
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin, FaPhone } from "react-icons/fa";
-import { FiArrowLeft, FiArrowRight, FiCheck, FiChevronDown, FiClock, FiCopy, FiMapPin } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiCalendar, FiCheck, FiChevronDown, FiClock, FiCopy, FiFileText, FiMapPin, FiMessageSquare, FiSend } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
+import ScrambleHover from "../shared/ScrambleHover";
 import styles from "./Contact.module.css";
+
+const CONTACT_EMAIL = "contact@zouhairod.com";
 
 type ContactForm = {
   name: string;
   email: string;
-  projectType: string;
   subject: string;
   message: string;
 };
@@ -17,14 +20,12 @@ type ContactForm = {
 const initialForm: ContactForm = {
   name: "",
   email: "",
-  projectType: "",
   subject: "",
   message: "",
 };
 
 export default function Contact() {
   const { t } = useTranslation();
-  const [step, setStep] = useState<1 | 2>(1);
   const [formData, setFormData] = useState<ContactForm>(initialForm);
   const [copiedChannel, setCopiedChannel] = useState<string | null>(null);
 
@@ -43,16 +44,6 @@ export default function Contact() {
     setFormData((current) => ({ ...current, [field]: event.target.value }));
   };
 
-  const handleNext = (event: MouseEvent<HTMLButtonElement>) => {
-    if (event.currentTarget.form?.reportValidity()) setStep(2);
-  };
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    if (step !== 1) return;
-    event.preventDefault();
-    if (event.currentTarget.reportValidity()) setStep(2);
-  };
-
   const mainChannels = [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ouaadzouhair", icon: <FaLinkedin aria-hidden="true" /> },
     { label: "GitHub", href: "https://github.com/ouaadzouhair", icon: <FaGithub aria-hidden="true" /> },
@@ -67,116 +58,89 @@ export default function Contact() {
             {t("contact.headingLead")} <span>{t("contact.headingAccent")}</span>
           </h1>
           <p>{t("contact.intro")}</p>
+          <p>{t("contact.introClosing")}</p>
         </header>
 
         <div className={styles.columns}>
-          <section className={`${styles.panel} ${styles.formPanel}`} aria-labelledby="transmission-heading">
-            <div className={styles.panelHeader}>
-              <h2 id="transmission-heading">{t("contact.newTransmission")}</h2>
-              <span aria-label={`${step} of 2`}>{String(step).padStart(2, "0")} / 02</span>
-            </div>
+          <section className={styles.panel} aria-labelledby="transmission-heading">
+            <h2 id="transmission-heading" className={styles.panelTitle}>
+              <FiSend aria-hidden="true" /> {t("contact.newTransmission")}
+            </h2>
 
-            <form action="https://formsubmit.co/ouaadzouhair11@gmail.com" method="POST" onSubmit={handleSubmit} className={styles.form}>
+            <form action={`https://formsubmit.co/${CONTACT_EMAIL}`} method="POST" className={styles.form}>
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
 
-              {step === 1 ? (
-                <>
-                  <div className={styles.field}>
-                    <label htmlFor="contact-name">{t("contact.fullName")}</label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder={t("contact.placeholder.name")}
-                      required
-                    />
-                  </div>
-                  <div className={styles.field}>
-                    <label htmlFor="contact-email">{t("contact.email")}</label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder={t("contact.placeholder.email")}
-                      required
-                    />
-                  </div>
-                  <div className={styles.field}>
-                    <label htmlFor="contact-project-type">{t("contact.projectType")}</label>
-                    <div className={styles.selectWrap}>
-                      <select
-                        id="contact-project-type"
-                        name="projectType"
-                        value={formData.projectType}
-                        onChange={handleChange}
-                        required
-                      >
-                        <option value="" disabled>{t("contact.selectService")}</option>
-                        <option value="Website / landing page">{t("contact.services.website")}</option>
-                        <option value="Web application">{t("contact.services.webApp")}</option>
-                        <option value="E-commerce">{t("contact.services.ecommerce")}</option>
-                        <option value="Collaboration">{t("contact.services.collaboration")}</option>
-                        <option value="Other">{t("contact.services.other")}</option>
-                      </select>
-                      <FiChevronDown aria-hidden="true" />
-                    </div>
-                  </div>
-                  <button type="button" onClick={handleNext} className={styles.primaryButton}>
-                    {t("contact.continue")} <FiArrowRight aria-hidden="true" />
-                  </button>
-                </>
-              ) : (
-                <>
-                  <input type="hidden" name="name" value={formData.name} />
-                  <input type="hidden" name="email" value={formData.email} />
-                  <input type="hidden" name="project_type" value={formData.projectType} />
-                  <div className={styles.field}>
-                    <label htmlFor="contact-subject">{t("contact.subject")}</label>
-                    <input
-                      id="contact-subject"
-                      name="subject"
-                      type="text"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      placeholder={t("contact.placeholder.subject")}
-                      required
-                    />
-                  </div>
-                  <div className={styles.field}>
-                    <label htmlFor="contact-message">{t("contact.message")}</label>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      rows={6}
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder={t("contact.placeholder.message")}
-                      required
-                    />
-                  </div>
-                  <div className={styles.stepActions}>
-                    <button type="button" onClick={() => setStep(1)} className={styles.backButton}>
-                      <FiArrowLeft aria-hidden="true" /> {t("contact.back")}
-                    </button>
-                    <button type="submit" className={styles.primaryButton}>
-                      {t("contact.sendMessage")} <FiArrowRight aria-hidden="true" />
-                    </button>
-                  </div>
-                </>
-              )}
+              <div className={styles.field}>
+                <label htmlFor="contact-name">{t("contact.fullName")}</label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder={t("contact.placeholder.name")}
+                  required
+                />
+              </div>
+              <div className={styles.field}>
+                <label htmlFor="contact-email">{t("contact.email")}</label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder={t("contact.placeholder.email")}
+                  required
+                />
+              </div>
+              <div className={styles.field}>
+                <label htmlFor="contact-subject">{t("contact.subject")}</label>
+                <div className={styles.selectWrap}>
+                  <select
+                    id="contact-subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    required
+                  >
+                    <option value="" disabled>{t("contact.placeholder.subject")}</option>
+                    <option value="General Inquiry">{t("contact.subjectOptions.generalInquiry")}</option>
+                    <option value="New Project">{t("contact.subjectOptions.newProject")}</option>
+                    <option value="Business Collaboration">{t("contact.subjectOptions.businessCollaboration")}</option>
+                    <option value="Hosting & Maintenance">{t("contact.subjectOptions.hostingMaintenance")}</option>
+                    <option value="Technical Support">{t("contact.subjectOptions.technicalSupport")}</option>
+                    <option value="Other">{t("contact.subjectOptions.other")}</option>
+                  </select>
+                  <FiChevronDown aria-hidden="true" />
+                </div>
+              </div>
+              <div className={styles.field}>
+                <label htmlFor="contact-message">{t("contact.message")}</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={6}
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder={t("contact.placeholder.message")}
+                  required
+                />
+              </div>
+              <button type="submit" className={styles.primaryButton}>
+                <ScrambleHover>{t("contact.sendMessage")}</ScrambleHover> <FiArrowRight aria-hidden="true" />
+              </button>
             </form>
           </section>
 
           <div className={styles.rightColumn}>
-            <section className={`${styles.panel} ${styles.channelsPanel}`} aria-labelledby="channels-heading">
-              <h2 id="channels-heading" className={styles.channelsHeading}>{t("contact.communicationChannels")}</h2>
+            <section className={styles.panel} aria-labelledby="channels-heading">
+              <h2 id="channels-heading" className={styles.panelTitle}>
+                <FiMessageSquare aria-hidden="true" /> {t("contact.communicationChannels")}
+              </h2>
               <div className={styles.channelGrid}>
                 {mainChannels.map((channel) => (
                   <a
@@ -187,25 +151,25 @@ export default function Contact() {
                     className={styles.channel}
                   >
                     {channel.icon}
-                    <span>{channel.label}</span>
+                    <ScrambleHover>{channel.label}</ScrambleHover>
                   </a>
                 ))}
               </div>
               <div className={styles.extraChannels}>
                 <span>
-                  <FaEnvelope aria-hidden="true" /> ouaadzouhair11@gmail.com
+                  <FaEnvelope aria-hidden="true" /> <span className={styles.channelValue}>{CONTACT_EMAIL}</span>
                   <button
                     type="button"
                     className={`${styles.copyButton} ${copiedChannel === "email" ? styles.copyButtonCopied : ""}`}
-                    onClick={() => copyChannel("email", "ouaadzouhair11@gmail.com")}
+                    onClick={() => copyChannel("email", CONTACT_EMAIL)}
                     aria-label="Copy email address"
                   >
                     {copiedChannel === "email" ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
-                    <span>{copiedChannel === "email" ? "Copied" : "Copy"}</span>
+                    <ScrambleHover>{copiedChannel === "email" ? "Copied" : "Copy"}</ScrambleHover>
                   </button>
                 </span>
                 <span>
-                  <FaPhone aria-hidden="true" /> +212 763 835 972
+                  <FaPhone aria-hidden="true" /> <span className={styles.channelValue}>+212 763 835 972</span>
                   <button
                     type="button"
                     className={`${styles.copyButton} ${copiedChannel === "phone" ? styles.copyButtonCopied : ""}`}
@@ -213,19 +177,31 @@ export default function Contact() {
                     aria-label="Copy phone number"
                   >
                     {copiedChannel === "phone" ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
-                    <span>{copiedChannel === "phone" ? "Copied" : "Copy"}</span>
+                    <ScrambleHover>{copiedChannel === "phone" ? "Copied" : "Copy"}</ScrambleHover>
                   </button>
                 </span>
               </div>
             </section>
 
-            <section className={`${styles.panel} ${styles.statusPanel}`} aria-labelledby="status-heading">
-              <h2 id="status-heading" className={styles.statusHeading}>{t("contact.developerStatus")}</h2>
+            <section className={styles.panel} aria-labelledby="status-heading">
+              <h2 id="status-heading" className={styles.panelTitle}>
+                <FiCalendar aria-hidden="true" /> {t("contact.developerStatus")}
+              </h2>
               <ul className={styles.statusList}>
                 <li><span className={styles.onlineDot} aria-hidden="true" />{t("contact.statusAvailable")}</li>
                 <li><FiMapPin aria-hidden="true" />{t("contact.statusLocation")}</li>
                 <li><FiClock aria-hidden="true" />{t("contact.statusResponse")}</li>
               </ul>
+            </section>
+
+            <section className={styles.panel} aria-labelledby="quote-heading">
+              <h2 id="quote-heading" className={styles.panelTitle}>
+                <FiFileText aria-hidden="true" /> {t("contact.quote.title")}
+              </h2>
+              <p className={styles.quoteDescription}>{t("contact.quote.description")}</p>
+              <Link href="/devis" className={styles.quoteButton}>
+                <ScrambleHover>{t("contact.quote.button")}</ScrambleHover> <FiArrowUpRight aria-hidden="true" />
+              </Link>
             </section>
           </div>
         </div>

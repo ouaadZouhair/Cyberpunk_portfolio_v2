@@ -6,9 +6,11 @@ import { useTranslation } from "react-i18next";
 
 const titleKeys: Record<string, string> = {
   "/": "documentTitles.home",
+  "/services": "documentTitles.services",
   "/about": "documentTitles.about",
   "/projects": "documentTitles.work",
   "/contact": "documentTitles.contact",
+  "/devis": "documentTitles.quote",
 };
 
 export default function DynamicDocumentTitle() {

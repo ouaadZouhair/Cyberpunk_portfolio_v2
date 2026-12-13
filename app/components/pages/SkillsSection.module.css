@@ -96,20 +96,10 @@
   box-shadow: 0 0 7px var(--color-primary);
 }
 
-.online {
+.summary {
   margin-left: auto;
   color: var(--color-primary);
   white-space: nowrap;
-}
-
-.online i {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 8px currentColor;
 }
 
 .consoleBody {
@@ -285,8 +275,7 @@
 @media (max-width: 420px) {
   .consoleBody { padding-inline: 13px; }
   .consoleBar { font-size: 0.56rem; }
-  .online { font-size: 0; }
-  .online i { margin-right: 0; }
+  .summary { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

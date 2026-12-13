@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${cyber.variable} ${digital.variable} ${tech.variable}`}>
+    <html lang="fr" className={`${cyber.variable} ${digital.variable} ${tech.variable}`}>
       {/* Extensions may add body attributes before React hydrates the page. */}
       <body suppressHydrationWarning>
         <Providers><PortfolioShell>{children}</PortfolioShell></Providers>

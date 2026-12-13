@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { FiMenu, FiX } from "react-icons/fi";
 import LanguageSwitcher from "./LanguageSwitcher";
 import LinkStatus from "../shared/LinkStatus";
+import ScrambleHover from "../shared/ScrambleHover";
 import { NAV_ITEMS } from "./navigation";
 import styles from "./Navbar.module.css";
 
@@ -64,6 +65,7 @@ export default function Navbar() {
             alt="Zouhair.od"
             width={1080}
             height={193}
+            sizes="(max-width: 380px) 130px, (min-width: 1024px) 190px, 140px"
             priority
             className={styles.brandLogo}
           />
@@ -73,7 +75,7 @@ export default function Navbar() {
         <nav aria-label={t("navigation.primary")} className={styles.navLinks}>
           {NAV_ITEMS.map((item) => (
             <Link
-              key={item.href}
+              key={item.labelKey}
               href={item.href}
               prefetch={true}
               aria-current={pathname === item.href ? "page" : undefined}
@@ -81,13 +83,16 @@ export default function Navbar() {
               className={styles.navLink}
             >
               <span className={styles.linkNumber} aria-hidden="true">{item.number}</span>
-              <span className={styles.linkLabel}>{t(item.labelKey).toUpperCase()}</span>
+              <ScrambleHover className={styles.linkLabel}>{t(item.labelKey).toUpperCase()}</ScrambleHover>
               <LinkStatus />
             </Link>
           ))}
         </nav>
 
         <div className={styles.topActions}>
+          <Link href="/devis" prefetch={true} className={`${styles.quoteButton} ${styles.desktopQuote}`}>
+            <ScrambleHover>{t("navigation.freeQuote")}</ScrambleHover>
+          </Link>
           <LanguageSwitcher />
           <button
             ref={menuButtonRef}
@@ -107,29 +112,37 @@ export default function Navbar() {
         <div className="mx-auto flex h-full w-full max-w-2xl flex-col px-5 pb-8 pt-9 sm:px-8">
           <div className="mb-6 flex items-center justify-between border-b border-primary/20 pb-3 font-tech text-[10px] tracking-[0.22em] text-primary/70">
             <span>// {t("navigation.mobile").toUpperCase()}</span>
-            <span>01—04</span>
+            <span>01—{String(NAV_ITEMS.length).padStart(2, "0")}</span>
           </div>
           <nav aria-label={t("navigation.mobile")} className="grid gap-1">
             {NAV_ITEMS.map((item, index) => {
               const active = pathname === item.href;
               return (
                 <Link
-                  key={item.href}
+                  key={item.labelKey}
                   ref={index === 0 ? firstMobileLinkRef : undefined}
                   href={item.href}
                   prefetch={true}
-                  onNavigate={() => setMenuOpen(false)}
+                  onClick={() => setMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
                   data-active={active}
                   className={styles.mobileLink}
                 >
                   <span className={styles.mobileNumber} aria-hidden="true">{item.number}</span>
-                  <span>{t(item.labelKey).toUpperCase()}</span>
+                  <ScrambleHover>{t(item.labelKey).toUpperCase()}</ScrambleHover>
                   <LinkStatus />
                 </Link>
               );
             })}
           </nav>
+          <Link
+            href="/devis"
+            prefetch={true}
+            onClick={() => setMenuOpen(false)}
+            className={`${styles.quoteButton} ${styles.mobileQuote}`}
+          >
+            <ScrambleHover>{t("navigation.freeQuote")}</ScrambleHover>
+          </Link>
         </div>
       </div>
     </header>

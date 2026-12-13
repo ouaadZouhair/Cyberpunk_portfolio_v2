@@ -13,8 +13,8 @@ const resources = {
 if (!i18n.isInitialized) {
   void i18n.use(initReactI18next).init({
     resources,
-    lng: 'en',
-    fallbackLng: 'en',
+    lng: 'fr',
+    fallbackLng: 'fr',
     initImmediate: false,
     interpolation: { escapeValue: false },
   });

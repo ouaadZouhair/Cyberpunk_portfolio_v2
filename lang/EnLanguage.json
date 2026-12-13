@@ -3,10 +3,12 @@
   "navigation": {
     "loading": "Loading page...",
     "home": "Home",
+    "services": "Services",
     "about": "About",
     "projects": "Projects",
-    "work": "Work",
+    "work": "Projects",
     "contact": "Contact",
+    "freeQuote": "Free quote",
     "available": "Open to projects",
     "availableShort": "Available",
     "systemOnline": "System online",
@@ -14,6 +16,7 @@
     "mobile": "Mobile navigation",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
+    "language": "Language",
     "switchLanguage": "Switch language to {{language}}",
     "previous": "Previous section",
     "next": "Next section",
@@ -21,77 +24,289 @@
   },
   "documentTitles": {
     "home": "Zouhair.od",
+    "services": "Services - Zouhair.od",
     "about": "About Me - Zouhair.od",
-    "work": "Work - Zouhair.od",
-    "contact": "Contact - Zouhair.od"
+    "work": "Projects - Zouhair.od",
+    "contact": "Contact - Zouhair.od",
+    "quote": "Free Quote - Zouhair.od"
   },
   "hero": {
     "hello": "Hello_World",
-    "title": "Web Developer",
+    "title": "WEB DEVELOPMENT & DIGITAL SOLUTIONS",
     "subtitle": {
-      "design": "Design",
-      "code": "Code",
-      "deploy": "Deploy"
+      "imagine": "Imagine",
+      "build": "Build",
+      "grow": "Grow"
     },
     "online": "Online",
-    "description": "I build high-performance websites and web applications that help businesses attract customers, establish credibility, and grow online.",
-    "connect": "Start a project",
-    "view_projects": "Explore work"
+    "description": "I create high-performance websites, online stores, and tailored digital solutions to grow your business.",
+    "connect": "Explore Services",
+    "view_projects": "View Projects",
+    "services": {
+      "development": "Custom development",
+      "hosting": "Hosting",
+      "maintenance": "Maintenance"
+    }
+  },
+  "servicesSection": {
+    "headingLead": "MY",
+    "headingAccent": "SERVICES_",
+    "description": "Tailored digital solutions to grow your business, from development to ongoing support.",
+    "startingAt": "Starting at",
+    "hostingStartingAt": "Hosting starting at",
+    "price": "{{amount}} DH",
+    "perYear": "/year",
+    "viewDetails": "View details",
+    "viewDetailsFor": "View details for {{service}}",
+    "detailsHeading": "Service details",
+    "closeDetails": "Close service details",
+    "featuresHeading": "In detail",
+    "requestQuote": "Request a quote",
+    "items": {
+      "website": {
+        "title": "Website creation",
+        "description": "Professional websites to showcase your business and attract new customers.",
+        "details": "A business website to introduce your company, highlight your services, and make it easier for customers to get in touch.",
+        "features": [
+          "Presentation of your business and services",
+          "Interface adapted to phones, tablets, and computers",
+          "Clear contact information and ways to reach you"
+        ]
+      },
+      "ecommerce": {
+        "title": "E-commerce development",
+        "description": "Online stores with product, inventory, order, and payment management.",
+        "details": "An online store to showcase your products and manage your sales through a dedicated interface.",
+        "features": [
+          "Product catalog and inventory management",
+          "Shopping cart, orders, and checkout flow",
+          "Integration of payment methods suited to your store"
+        ]
+      },
+      "webApp": {
+        "title": "Custom web applications",
+        "description": "Tailored solutions to digitize and automate your business processes.",
+        "details": "An application designed around the way you work to centralize your data and simplify everyday tasks.",
+        "features": [
+          "Features defined around your business needs",
+          "Automation of workflows and repetitive tasks",
+          "Management interfaces and access suited to your users"
+        ]
+      },
+      "hosting": {
+        "title": "Hosting & maintenance",
+        "description": "Hosting, domain names, security, backups, and technical support.",
+        "details": "Technical support to host your website and keep it maintained after launch.",
+        "features": [
+          "Hosting and domain name management",
+          "Security monitoring and backups",
+          "Maintenance and technical assistance"
+        ]
+      }
+    }
   },
   "about": {
-    "title": "my story",
-    "intro": "Passionate about web development since 2020, I turn ideas into modern, fast, and intuitive digital experiences.",
-    "education": "I'm Mohammed Zouhair Ouaad, a full-stack web developer and graduate of ISTA NTIC Hay Riad in Rabat. I build high-performance, secure, and user-focused solutions.",
-    "philosophy": "Every project is a collaboration built on communication, creativity, and innovation. Always curious, I embrace new challenges to keep learning and growing."
+    "title": "About me",
+    "role": "Web developer",
+    "experience": "2+ years of experience",
+    "headings": {
+      "identity": "WHO I AM",
+      "services": "WHAT I DO",
+      "philosophy": "MY PHILOSOPHY"
+    },
+    "profile": {
+      "title": "My profile",
+      "availabilityLabel": "Availability",
+      "specialtyLabel": "Specialty",
+      "specialty": "Web development",
+      "locationLabel": "Location",
+      "location": "Rabat, Morocco",
+      "experienceLabel": "Experience",
+      "experience": "2+ years",
+      "focusLabel": "Focus",
+      "focus": "Digital solutions"
+    },
+    "intro": "I'm Mohammed Zouhair Ouaad, an independent web developer based in Rabat, Morocco. Passionate about web development and entrepreneurship, I help businesses bring their ideas to life through digital solutions tailored to their needs.",
+    "services": "I design and develop professional websites, online stores, and custom web applications to help you increase your visibility, attract new customers, and simplify your daily business operations.",
+    "philosophy": "Beyond development, I believe in human connections, trust, and collaboration. I take the time to understand your business and deliver solutions that align with your goals, needs, and budget."
+  },
+  "whyChooseSection": {
+    "title": "Why choose me?",
+    "items": {
+      "tailored": {
+        "title": "Tailored Solutions",
+        "description": "Every business is unique. I create solutions tailored to your needs, goals, and budget."
+      },
+      "performance": {
+        "title": "Performance & Quality",
+        "description": "Fast, responsive, and modern websites designed to provide a smooth user experience."
+      },
+      "security": {
+        "title": "Security & Reliability",
+        "description": "I follow development best practices to build secure, reliable, and maintainable solutions."
+      },
+      "communication": {
+        "title": "Transparent Communication",
+        "description": "Clear pricing, honest communication, and regular updates throughout your project."
+      },
+      "support": {
+        "title": "Ongoing Support",
+        "description": "From development to deployment and maintenance, I provide support beyond the launch of your website."
+      },
+      "business": {
+        "title": "Business-Focused Approach",
+        "description": "I don't just build websites. I create digital solutions designed to support the growth of your business."
+      }
+    }
+  },
+  "processSection": {
+    "title": "How I work",
+    "steps": {
+      "discovery": {
+        "title": "Discovery & analysis",
+        "description": "Discussion of the client's business, objectives, requirements and budget."
+      },
+      "proposal": {
+        "title": "Quote & proposal",
+        "description": "A clear quotation with functionality, prices and deadlines."
+      },
+      "development": {
+        "title": "Design & development",
+        "description": "Design validation and development of the website."
+      },
+      "launch": {
+        "title": "Testing & launch",
+        "description": "Testing, hosting configuration, domain connection and deployment."
+      },
+      "support": {
+        "title": "Training & support",
+        "description": "Client training, technical support and optional maintenance."
+      }
+    }
   },
   "skills" : "skills",
   "skillsSection": {
+    "overview": "All",
+    "skillCount": "{{count}} skills",
     "description": "The technologies I use to design, build, ship, and maintain modern web experiences.",
     "frontEnd": "Front-end",
     "backEnd": "Back-end & Data",
     "tools": "Tools & Platforms"
   },
   "workSection": {
-    "eyebrow": "PROJECT ARCHIVE // SELECTED BUILDS",
-    "title": "Selected Work",
-    "headingLead": "SELECTED",
-    "headingAccent": "WORK_",
-    "description": "A collection of web experiences built across full-stack systems, e-commerce, and focused front-end interfaces.",
+    "eyebrow": "PORTFOLIO — ZOUHAIR.OD",
+    "title": "My projects",
+    "description": "Discover the web projects and digital solutions I build.",
     "filtersLabel": "Filter projects",
+    "discover": "Discover the project",
+    "discoverFor": "Discover the project {{project}}",
+    "categories": {
+      "ecommerce": "E-commerce",
+      "showcase": "Website",
+      "webApp": "Web application"
+    },
     "filters": {
-      "all": "All",
-      "fullStack": "Full-stack",
-      "frontEnd": "Front-end",
-      "ecommerce": "E-commerce"
+      "all": "All projects",
+      "ecommerce": "E-commerce",
+      "showcase": "Business websites",
+      "webApp": "Web applications"
     }
+  },
+  "projectDialog": {
+    "caseStudy": "Case study",
+    "objective": "Project objective",
+    "features": "Features",
+    "technologies": "Technologies used",
+    "viewDemo": "View demo",
+    "similarProject": "Similar project",
+    "sourceCode": "View source code",
+    "close": "Close project details",
+    "preview": "{{project}} preview"
   },
   "projects": [
   {
     "title": "Epic7ata Store",
+    "summary": "Clothing store",
+    "objective": "Create an online clothing store for anime and pop-culture fans in Morocco.",
+    "features": [
+      "Product catalog",
+      "Design customization",
+      "Shopping cart and checkout flow",
+      "Product and order management",
+      "Responsive interface"
+    ],
     "description": "Epic7ata is a MERN stack clothing store for anime and pop-culture fans in Morocco. It features product browsing, design customization, cart, checkout, and admin management, with delivery across all Moroccan cities."
   },
   {
     "title": "Bankist Dashboard",
+    "summary": "Banking dashboard",
+    "objective": "Provide a banking interface for reviewing transactions and managing everyday account actions.",
+    "features": [
+      "User login",
+      "Transaction history",
+      "Transfers between accounts",
+      "Loan requests"
+    ],
     "description": "Bankist is a modern banking dashboard built with HTML, CSS and vanilla JavaScript. It features user login, transaction history, transfers, loan requests, and dynamic UI updates for a smooth user experience."
   },
   {
     "title": "Bankist Landing Page",
+    "summary": "Banking landing page",
+    "objective": "Present a fictional bank’s services through a clear, interactive business website.",
+    "features": [
+      "Banking services presentation",
+      "Smooth navigation and scrolling",
+      "Animated sections",
+      "Mobile-friendly layout"
+    ],
     "description": "A sleek, responsive landing page for a fictional bank, built with HTML, CSS, and JavaScript. It features smooth scrolling, animated sections, and interactive elements to showcase modern banking services."
   },
   {
-    "title": "Topico Store - Front-end",
+    "title": "Topico Store",
+    "summary": "E-commerce interface",
+    "objective": "Design a clear e-commerce interface that showcases a tech product catalog and makes browsing easier.",
+    "features": [
+      "Product catalog",
+      "Product search and filters",
+      "Shopping cart interface",
+      "Responsive layout"
+    ],
     "description": "Topico Store is a modern, responsive front-end for a tech e-commerce website. Built with HTML, CSS, and JavaScript, it features product listings, filters, shopping cart UI, and a clean user interface focused on tech gadgets."
   },
   {
-    "title": "Forkify - Front-end",
+    "title": "Forkify",
+    "summary": "Recipe application",
+    "objective": "Make it easier to find recipes by ingredients or keywords and review preparation information.",
+    "features": [
+      "Recipe search",
+      "Recipe data retrieved through an API",
+      "Preparation and cooking details",
+      "Responsive interface"
+    ],
     "description": "Forkify is a responsive web app for finding healthy recipes. Built with HTML, CSS, and JavaScript, it uses an API to search recipes by ingredients or keywords, displaying results with cooking details and images."
   },
   {
     "title": "Developer Portfolio",
+    "summary": "Personal portfolio",
+    "objective": "Present my skills and projects in a personal portfolio that works across screen sizes.",
+    "features": [
+      "Developer introduction",
+      "Project gallery",
+      "Dark mode",
+      "Responsive design"
+    ],
     "description": "A personal portfolio website built with HTML, CSS, JavaScript, and Tailwind CSS. It features responsive design, and a dark mode toggle to showcase projects and skills with a modern look."
   },
   {
-    "title": "7titaaa shop",
+    "title": "7titaaa Shop",
+    "summary": "Online store",
+    "objective": "Introduce a streetwear brand and help visitors discover its selection of vintage clothing.",
+    "features": [
+      "Brand and collection presentation",
+      "Clothing catalog",
+      "French and English navigation",
+      "Responsive interface"
+    ],
     "description": "7tita is a Moroccan streetwear brand inspired by skateboarding, hip-hop, and vintage culture. Founded in 2023, the brand focuses on authentic second-hand vintage pieces that bring real street style, character, and individuality to modern fashion."
   }
   ],
@@ -99,33 +314,90 @@
   "featured_work": "featured work",
   "other_work": "other work",
 
+  "quotePage": {
+    "eyebrow": "Free quote",
+    "headingLead": "Let's Talk About",
+    "headingAccent": "Your Project.",
+    "description": "Get a personalized quote, free of charge and with no obligation.",
+    "emailSubject": "New quote request — Zouhair.od",
+    "projectType": {
+      "title": "What type of project would you like to create?",
+      "options": {
+        "website": "Showcase website",
+        "ecommerce": "E-commerce store",
+        "webApp": "Custom web application",
+        "redesign": "Website redesign",
+        "other": "Other project"
+      }
+    },
+    "needs": {
+      "title": "What do you need?",
+      "unspecified": "Not specified",
+      "options": {
+        "design": "Custom design",
+        "payments": "Online payments",
+        "inventory": "Inventory management",
+        "multilingual": "Multilingual website",
+        "hosting": "Hosting and domain name",
+        "maintenance": "Technical maintenance",
+        "seo": "SEO"
+      }
+    },
+    "budget": {
+      "title": "Your estimated budget",
+      "options": {
+        "under3000": "Less than 3,000 MAD",
+        "from3000to6000": "3,000 – 6,000 MAD",
+        "from6000to12000": "6,000 – 12,000 MAD",
+        "over12000": "More than 12,000 MAD",
+        "discuss": "To be discussed"
+      }
+    },
+    "contact": {
+      "title": "Your contact details",
+      "name": "Full name",
+      "email": "Email address",
+      "phone": "Phone / WhatsApp",
+      "message": "Project description"
+    },
+    "placeholder": {
+      "name": "Your name",
+      "email": "contact@company.com",
+      "message": "Tell me about your business and your project…"
+    },
+    "submit": "Request my free quote"
+  },
+
   "contact":{
     "letsConnect": "let's connect",
-    "headingLead": "LET'S",
-    "headingAccent": "CONNECT_",
-    "intro": "Have a project in mind? Send a message and let's build something great.",
-    "newTransmission": "NEW TRANSMISSION",
+    "headingLead": "Let's Talk About",
+    "headingAccent": "Your Project.",
+    "intro": "Have an idea, a question, or a project in mind? I'm here to understand your needs and help you find the right digital solution for your business.",
+    "introClosing": "Let's connect and bring your project to life.",
+    "newTransmission": "Send Me a Message",
     "fullName": "FULL NAME",
     "email": "EMAIL",
-    "projectType": "PROJECT TYPE",
-    "selectService": "Select a service",
-    "services": {
-      "website": "Website / landing page",
-      "webApp": "Web application",
-      "ecommerce": "E-commerce",
-      "collaboration": "Collaboration",
+    "subject": "SUBJECT",
+    "subjectOptions": {
+      "generalInquiry": "General Inquiry",
+      "newProject": "New Project",
+      "businessCollaboration": "Business Collaboration",
+      "hostingMaintenance": "Hosting & Maintenance",
+      "technicalSupport": "Technical Support",
       "other": "Other"
     },
-    "continue": "CONTINUE",
-    "back": "BACK",
-    "subject": "SUBJECT",
     "message": "MESSAGE",
     "sendMessage": "SEND MESSAGE",
-    "communicationChannels": "COMMUNICATION_CHANNELS",
-    "developerStatus": "DEVELOPER_STATUS",
-    "statusAvailable": "Open to new projects",
+    "communicationChannels": "Get in Touch",
+    "developerStatus": "Availability",
+    "statusAvailable": "Available for Projects",
     "statusLocation": "Morocco / Remote",
     "statusResponse": "Usually replies within a few hours",
+    "quote": {
+      "title": "Have a specific project in mind?",
+      "description": "Get a personalized estimate based on your needs.",
+      "button": "Request a free quote"
+    },
     "phone": "Phone",
     "connectWithMe": "connect me",
     "currentStatus": "current status",
@@ -135,12 +407,12 @@
     "placeholder": {
       "name": "Enter your name",
       "email": "Enter your email",
-      "subject": "What's your subject",
+      "subject": "Select a subject",
       "message": "Enter your message"
     }
   },
 
-  "footer": "Created with ❤️ by Zouhair Ouaad. All rights reserved."
+  "footer": "Created by Med Zouhair Ouaad. All rights reserved."
 
 
   
