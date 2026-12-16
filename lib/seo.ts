@@ -62,14 +62,17 @@ export const SEO_COPY: Record<Locale, PageCopy> = {
 };
 
 export function absoluteUrl(path: string): string {
-  return new URL(path, SITE.url).toString();
+  const url = new URL(path, SITE.url).toString();
+  // Next serializes canonical root URLs without a trailing slash. Keep the
+  // sitemap and hreflang root URLs byte-for-byte consistent with that value.
+  return url === `${SITE.url}/` ? SITE.url : url;
 }
 
 export function languageAlternates(page: PageId) {
   return {
-    "fr-MA": absoluteUrl(PAGE_PATHS[page].fr),
+    fr: absoluteUrl(PAGE_PATHS[page].fr),
     en: absoluteUrl(PAGE_PATHS[page].en),
-    "ar-MA": absoluteUrl(PAGE_PATHS[page].ar),
+    ar: absoluteUrl(PAGE_PATHS[page].ar),
     "x-default": absoluteUrl(PAGE_PATHS[page].fr),
   };
 }

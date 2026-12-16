@@ -113,7 +113,7 @@ export default function Navbar() {
       <div id="mobile-navigation-panel" className={styles.mobileOverlay} data-open={menuOpen} aria-hidden={!menuOpen} inert={!menuOpen}>
         <div className="mx-auto flex h-full w-full max-w-2xl flex-col px-5 pb-8 pt-9 sm:px-8">
           <div className="mb-6 flex items-center justify-between border-b border-primary/20 pb-3 font-tech text-[10px] tracking-[0.22em] text-primary/70">
-            <span>// {t("navigation.mobile").toUpperCase()}</span>
+            <span>{"// "}{t("navigation.mobile").toUpperCase()}</span>
             <span>01—{String(NAV_ITEMS.length).padStart(2, "0")}</span>
           </div>
           <nav aria-label={t("navigation.mobile")} className="grid gap-1">

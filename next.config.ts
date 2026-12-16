@@ -11,6 +11,8 @@ const nextConfig = (phase: string): NextConfig => {
     // Keep development output separate so `next build` and restarts cannot
     // remove manifests while the development server is using them.
     distDir: isDevelopment ? ".next-dev" : ".next",
+    // Keep the canonical URL shape consistent with PAGE_PATHS (no trailing slash).
+    trailingSlash: false,
     reactStrictMode: true,
     // Keep file tracing scoped to this Next.js project when the parent
     // workspace contains another package-lock.json.

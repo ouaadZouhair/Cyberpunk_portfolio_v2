@@ -2,9 +2,9 @@ export const LOCALES = ["fr", "en", "ar"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const LOCALE_INFO = {
-  fr: { lang: "fr-MA", direction: "ltr", numberLocale: "fr-MA", openGraph: "fr_MA", name: "Français", label: "FR" },
+  fr: { lang: "fr", direction: "ltr", numberLocale: "fr-MA", openGraph: "fr_MA", name: "Français", label: "FR" },
   en: { lang: "en", direction: "ltr", numberLocale: "en-US", openGraph: "en_US", name: "English", label: "EN" },
-  ar: { lang: "ar-MA", direction: "rtl", numberLocale: "ar-MA", openGraph: "ar_MA", name: "العربية", label: "ع" },
+  ar: { lang: "ar", direction: "rtl", numberLocale: "ar-MA", openGraph: "ar_MA", name: "العربية", label: "ع" },
 } as const;
 
 export function getLocale(language?: string): Locale {

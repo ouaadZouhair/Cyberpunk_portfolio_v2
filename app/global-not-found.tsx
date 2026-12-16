@@ -19,8 +19,8 @@ export default function GlobalNotFound() {
       <p lang="en" className="page-container pb-8 text-center font-tech text-gray-300">
         This page could not be found. <Link href="/en" hrefLang="en" className="inline-flex min-h-11 items-center text-primary underline">Return to the English homepage</Link>.
       </p>
-      <p lang="ar-MA" dir="rtl" className="page-container pb-8 text-center font-tech text-gray-300">
-        هذه الصفحة غير موجودة. <Link href="/ar" hrefLang="ar-MA" className="inline-flex min-h-11 items-center text-primary underline">العودة إلى الصفحة الرئيسية بالعربية</Link>.
+      <p lang="ar" dir="rtl" className="page-container pb-8 text-center font-tech text-gray-300">
+        هذه الصفحة غير موجودة. <Link href="/ar" hrefLang="ar" className="inline-flex min-h-11 items-center text-primary underline">العودة إلى الصفحة الرئيسية بالعربية</Link>.
       </p>
     </RootDocument>
   );
